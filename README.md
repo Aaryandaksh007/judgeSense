@@ -22,7 +22,7 @@ It does the run, shows you the result, and asks before it publishes anything.
 
 | If you have | You can |
 |---|---|
-| ChatGPT, Gemini or any other chat | [Paste two prompts and send us the replies](CONTRIBUTE_WITH_AI.md#only-a-chat-window). Nothing to install. |
+| ChatGPT, Gemini or any other chat | [Paste two prompts and send us the replies](community/prompts/README.md). Nothing to install. |
 | A laptop | [Run a small free model](CONTRIBUTE_WITH_AI.md#do-it-yourself). The smallest is a 0.5 GB download. |
 | Some Python | [Fix a small starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue). |
 | A second language | [Translate the guide](https://github.com/rohithreddybc/judgeSense/issues?q=is%3Aissue+is%3Aopen+translate). |

@@ -65,8 +65,10 @@ def handle(issue: dict) -> tuple[str | None, list[str]]:
     from judgesense_community.validate import validate_dir
     login = issue["user"]["login"]
     form = parse_form(issue.get("body") or "")
-    if not re.fullmatch(r"[1-9]|10", form["share"]):
-        return None, ["Please choose a share from 1 to 10."]
+    # typed or filled in from the link, so "03" and "Share 3" are fine
+    share = re.fullmatch(r"(?:share)?[\s#-]*0?([1-9]|10)", form["share"].strip(), re.IGNORECASE)
+    if not share:
+        return None, ["Please give the share as one number from 1 to 10."]
     if "[x]" not in form["ok"].lower() or "[ ]" in form["ok"]:
         return None, ["Please tick the box under \"Before you submit\"."]
     if sum(1 for p in RESULTS.glob("*--*--*") if p.name.rsplit("--", 2)[1] == login.lower()) >= MAX_RUNS_PER_PERSON:
@@ -77,7 +79,7 @@ def handle(issue: dict) -> tuple[str | None, list[str]]:
         try:
             folder = build_submission(
                 Path(tmp), mode="manual", app=plain(form["app"], 40), model=plain(form["model"], 60),
-                share=int(form["share"]), github=login,
+                share=int(share[1]), github=login,
                 university=one_line(form["university"], 150), company=one_line(form["company"], 150),
                 found_via=FOUND.get(form["found"], "not_said"), notes=one_line(form["why"], 300),
                 replies=[form["r1"], form["r2"], form["r3"], form["r4"]])

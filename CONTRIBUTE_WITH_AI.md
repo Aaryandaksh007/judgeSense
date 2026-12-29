@@ -36,9 +36,9 @@ python -m judgesense_community go
 
 No install needed:
 
-1. Open [community/prompts](community/prompts) and pick a share. It has two prompts.
+1. Pick a row on [this page](community/prompts/README.md). It has two prompts and a form.
 2. Paste each prompt into a **new** chat in ChatGPT, Gemini, Claude or any other chat. Then do both once more, again in new chats.
-3. Paste the four replies into [this form](https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml).
+3. Open the form on your row and paste the four replies.
 
 The form is checked automatically and the result is added under your GitHub name.
 
@@ -81,7 +81,7 @@ If you are an assistant helping someone add a run, first check whether you can r
    `https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/prompts/share-03/prompt-1.txt`
    `https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/prompts/share-03/prompt-2.txt`
 3. Tell them to paste each prompt into a new chat, twice each, so four new chats in all. This chat can't be used for it, because earlier messages would affect the answers.
-4. Give them the form with the app and model filled in, and remind them which share to choose:
-   `https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml&app=ChatGPT&model=MODEL`
+4. Give them the form with the share, app and model filled in:
+   `https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml&share=3&app=ChatGPT&model=MODEL`
 
 **In both cases:** never answer the benchmark items yourself, edit `replies.jsonl`, or fill in a missing reply. If a run fails, report the error, because an invented result is worse than none. Don't read or send any other file from the person's computer, and don't ask for keys or passwords.

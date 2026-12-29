@@ -79,3 +79,27 @@ def test_order_ignores_claimed_start_time(tmp_path):
     assert board._arrival(tmp_path, [honest]) == [honest]
     late = run("late", "2000-01-01T00:00:00Z")
     assert [r["sub"]["id"] for r in board._arrival(tmp_path, [late, honest])] == ["honest", "late"]
+
+
+@pytest.mark.parametrize("typed,share", [("3", "3"), ("03", "3"), ("Share 3", "3"), ("share-10", "10"), (" 10 ", "10")])
+def test_typed_share_numbers(results, typed, share):
+    form = issue(share=share)
+    form["body"] = form["body"].replace(f"### Share\n\n{share}\n", f"### Share\n\n{typed}\n")
+    name, errors = intake.handle(form)
+    assert errors == [] and name.endswith(f"--s{share}")
+
+
+@pytest.mark.parametrize("typed", ["", "0", "11", "1 or 2", "three", "3.5", "-", "1/2"])
+def test_unclear_share_numbers_are_refused(results, typed):
+    form = issue()
+    form["body"] = form["body"].replace("### Share\n\n2\n", f"### Share\n\n{typed}\n")
+    assert intake.handle(form)[1]
+
+
+def test_prompt_page_has_every_share():
+    page = (core.REPO_ROOT / "community" / "prompts" / "README.md").read_text(encoding="utf-8")
+    for k in range(1, core.SHARES + 1):
+        for n in (1, 2):
+            assert f"(share-{k:02d}/prompt-{n}.txt)" in page
+            assert (core.REPO_ROOT / "community" / "prompts" / f"share-{k:02d}" / f"prompt-{n}.txt").is_file()
+        assert f"&share={k})" in page

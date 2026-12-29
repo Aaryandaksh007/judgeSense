@@ -6,16 +6,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        1. Pick a share from 1 to 10 and open its two prompts: [community/prompts](https://github.com/rohithreddybc/judgeSense/tree/main/community/prompts).
+        1. Pick a row on [this page](https://github.com/rohithreddybc/judgeSense/tree/main/community/prompts) and open its two prompts.
         2. Paste prompt 1 into a **new** chat and copy the whole reply into the first box. Do the same with prompt 2.
         3. Do both once more, each in a **new** chat. That shows how steady the model is when nothing changes.
 
         Use the same model for all four. Copy the replies exactly, even if they look wrong.
-  - type: dropdown
+  - type: input
     id: share
     attributes:
       label: Share
-      options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+      description: The number of the row you picked, from 1 to 10. It is filled in if you came from that page.
     validations:
       required: true
   - type: input
