@@ -2,13 +2,19 @@
 
 These are exploratory community runs. They are separate from the paper and its results.
 
-Add the first run: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
+So far: 1 person, 1 run, 0 universities and 0 companies. Add yours: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
 
 ## Who ran what
 
 People type in their own university and company. Every run is a personal contribution, and no institution or company has endorsed it. "Email confirmed" means the person wrote to us from an address there.
 
-No community runs yet. Yours can be the first.
+| Person | University | Company | Judge | Share | Data |
+|---|---|---|---|---|---|
+| [rohithreddybc](https://github.com/rohithreddybc) | not given |  | haiku (claude) | 1 | [files](results/haiku--rohithreddybc--s1/) |
+
+## Shares needed
+
+- haiku (claude): 3 more shares until it gets a score. Open shares: 2, 3, 4, 5, 6, 7, 8, 9, 10.
 
 ## How to read this
 
@@ -25,7 +31,9 @@ No community runs yet. Yours can be the first.
 
 Apps get 50 items per prompt and use their own settings. An earlier test in this repository (data/claude_code/_staged/README.md) found that this lowers repeat agreement, so app rows must not be compared with the other tables.
 
-No community runs yet. Yours can be the first.
+| Judge | App | Factuality | Coherence | Shares | Unparseable | Reproductions | Run by |
+|---|---|---|---|---|---|---|---|
+| haiku | claude | 1 of 10 shares | 1 of 10 shares | 1 of 10 shares | 0.0% | none yet | [rohithreddybc](https://github.com/rohithreddybc) |
 
 ## Full runs
 
