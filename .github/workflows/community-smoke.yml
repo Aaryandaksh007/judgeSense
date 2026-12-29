@@ -28,6 +28,7 @@ jobs:
       - name: Install Ollama and a small model
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          curl -sf http://localhost:11434/api/version || (nohup ollama serve > /tmp/ollama.log 2>&1 &)
           for i in $(seq 1 30); do curl -sf http://localhost:11434/api/version && break; sleep 1; done
           ollama pull qwen2.5:1.5b
       - name: Run one share with the standard library only
