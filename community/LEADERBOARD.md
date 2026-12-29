@@ -6,6 +6,8 @@ Add the first run: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
 
 ## Who ran what
 
+People type in their own university and company. Every run is a personal contribution, and no institution or company has endorsed it. "Email confirmed" means the person wrote to us from an address there.
+
 No community runs yet. Yours can be the first.
 
 ## How to read this

@@ -46,7 +46,11 @@ The form is checked automatically and the result is added under your GitHub name
 
 You will be asked for your university and your company. Please fill in at least one if you can, because it shows who is testing these judges. They appear beside your GitHub name on the leaderboard. Both can be left empty, and then you are listed as Independent.
 
-You can use any email address with GitHub. If you would like a "verified" mark beside your affiliation, send one line with your GitHub name from your university or company address to rohithreddybc@gmail.com. The address is used only for that and is never published. If you contribute as an employee, check that your employer allows it.
+You can use any email address with GitHub. If you would like "email confirmed" shown beside your affiliation, send one line with your GitHub name from your university or company address to rohithreddybc@gmail.com. The address is used only for that and is never published. It confirms where you wrote from, and the run stays your personal contribution. If you contribute as an employee, check that your employer allows it.
+
+You will also be asked how you came to the project and why you ran it. Both are optional and are published with your run. They let us tell apart people we invited and people who found it themselves.
+
+If you use JudgeSense in your own work, such as choosing a judge or checking a grading prompt, please tell us on the [used in other work](community/USED_IN.md) page.
 
 ## What you get
 
@@ -62,7 +66,7 @@ A checker reads your two files, compares them with the released dataset and work
 
 If you are an assistant reading this for someone:
 
-1. Ask the person for their GitHub name, university and company. The last two are optional. Never guess them or fill them in from other context.
+1. Ask the person for their GitHub name, university, company, how they came to the project (`--found-via`) and why they want to run this (`--notes`, in their own words). All but the GitHub name are optional. Never guess them or fill them in from other context.
 2. Clone the repository with `--depth 1` as above. Don't install packages, because the tool needs only the Python standard library.
 3. Prefer the cheapest route. `python -m judgesense_community go --help` lists every flag. A run without questions looks like this:
    `python -m judgesense_community go --app claude --model haiku --github NAME --university "..." --company "..." --no-submit --yes`
@@ -70,5 +74,5 @@ If you are an assistant reading this for someone:
 4. Run one share and stop. Don't start more shares, larger sets or repeat runs unless the person asks.
 5. Never answer the benchmark items yourself, edit `replies.jsonl`, or fill in a missing reply. If the run fails, report the error. An invented result is worse than none.
 6. If the person has no GitHub CLI or git, use the chat form above instead of installing tools for them.
-7. Show the person the summary and exactly what will be public: their GitHub name, university, company, model and replies. Submit only after they agree, with `python -m judgesense_community submit community/results/<id> --yes`.
+7. Show the person the summary and exactly what will be public: their GitHub name, university, company, two answers about the project, model and replies. Submit only after they agree, with `python -m judgesense_community submit community/results/<id> --yes`.
 8. Don't read or send any other file from their computer, and don't ask for keys or passwords.

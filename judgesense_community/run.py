@@ -145,7 +145,7 @@ def run(mode: str, model: str, github: str, set_name: str = "share", share: int 
         university: str = "", company: str = "", app: str = "", server: str = "ollama",
         base_url: str | None = None, think: str = "off", hardware: str | None = None,
         ai_assistance: str = "none", vendor_tie: bool = False, notes: str = "",
-        root: Path = core.REPO_ROOT, progress=print, wait=None) -> Path:
+        root: Path = core.REPO_ROOT, progress=print, wait=None, found_via: str = "not_said") -> Path:
     if not HANDLE_RE.fullmatch(github or ""):
         raise RunError("--github must be your GitHub user name")
     share = share if set_name == "share" else None
@@ -168,12 +168,12 @@ def run(mode: str, model: str, github: str, set_name: str = "share", share: int 
     folder = Path(root) / "community" / "results" / sid
     if mode == "local":
         sub = apps.base_submission(set_name, share, github, university, company, mode, model,
-                                   ai_assistance, vendor_tie, notes)
+                                   ai_assistance, vendor_tie, notes, found_via)
         _run_local(folder, sub, rows, server, base_url, think, hardware, progress)
     else:
         kwargs = dict(mode=mode, model=model, share=share, set_name=set_name, github=github,
                       university=university, company=company, ai_assistance=ai_assistance,
-                      vendor_tie=vendor_tie, notes=notes)
+                      vendor_tie=vendor_tie, notes=notes, found_via=found_via)
         _run_batched(Path(root), sid, rows, share, app if mode == "app" else safe(app, 60) or "manual",
                      kwargs, progress, wait)
     progress(f"Saved {folder.as_posix()}")

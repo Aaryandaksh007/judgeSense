@@ -204,7 +204,7 @@ def _verified(sub: dict, field: str, verified: dict) -> str:
     text = escape(sub[field])
     entry = verified.get(sub["github"].lower())
     if text and isinstance(entry, dict) and entry.get(field) == sub[field]:
-        text += " (verified)"
+        text += " (email confirmed)"
     return text
 
 
@@ -296,7 +296,11 @@ def build(root, data_root=None) -> dict:
         "# JudgeSense community leaderboard", "",
         "These are exploratory community runs. They are separate from the paper and its results.", "",
         _headline(runs), "",
-        "## Who ran what", "", *_who(runs, verified), "",
+        "## Who ran what", "",
+        "People type in their own university and company. Every run is a personal contribution, and no "
+        "institution or company has endorsed it. \"Email confirmed\" means the person wrote to us from an "
+        "address there.", "",
+        *_who(runs, verified), "",
         *_needed(pooled),
         "## How to read this", "",
         "- Delta JSS is agreement across two wordings minus agreement when the same wording is repeated. "
@@ -311,7 +315,10 @@ def build(root, data_root=None) -> dict:
         "## Full runs", "", *_full_table(runs), "",
         *_paper_table(paper),
     ]
-    data = {"judges": pooled, "runs": [r["sub"] for r in sorted(runs, key=lambda r: r["sub"]["id"])],
+    found: dict[str, set] = {}
+    for r in runs:
+        found.setdefault(r["sub"].get("found_via", "not_said"), set()).add(r["sub"]["github"].lower())
+    data = {"people_by_found_via": {k: len(v) for k, v in sorted(found.items())}, "judges": pooled, "runs": [r["sub"] for r in sorted(runs, key=lambda r: r["sub"]["id"])],
             "paper_judges": paper}
     for name, text in (("LEADERBOARD.md", "\n".join(md) + "\n"),
                        ("leaderboard.json", json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"),

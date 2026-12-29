@@ -1,0 +1,24 @@
+name: I used JudgeSense in my own work
+description: Tell us what you used it for and what came of it
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you use it for?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you decide or change afterwards?
+  - type: input
+    id: link
+    attributes:
+      label: Public link, if there is one
+  - type: dropdown
+    id: name
+    attributes:
+      label: May we list you on the "used in other work" page?
+      options: ["Yes, with my GitHub name", "Yes, without my name", "No"]
+    validations:
+      required: true

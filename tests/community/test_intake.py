@@ -18,7 +18,8 @@ def issue(share="2", model="GPT test", university="Universität | <b>Köln</b> @
           login="Some-One"):
     r = replies or [reply(int(share) if int(share) <= 10 else 1, n) for n in range(4)]
     parts = {"share": share, "app": "ChatGPT", "model": model, "r1": r[0], "r2": r[1], "r3": r[2], "r4": r[3],
-             "university": university, "company": "_No response_", "ok": f"- {tick} The replies are exact."}
+             "university": university, "company": "_No response_", "found": "Someone invited me",
+             "why": "I grade essays | with <LLMs>", "ok": f"- {tick} The replies are exact."}
     body = "\n\n".join(f"### {intake.FIELDS[k]}\n\n" + (f"```text\n{v}\n```" if k in ("r1", "r2", "r3", "r4") else v)
                        for k, v in parts.items())
     return {"number": 5, "body": body, "user": {"login": login, "id": 42, "type": "User"}}
@@ -36,6 +37,7 @@ def test_form_becomes_result(results):
     sub = json.loads((results / name / "submission.json").read_text(encoding="utf-8"))
     assert (sub["github"], sub["mode"], sub["app"], sub["company"]) == ("Some-One", "manual", "ChatGPT", "")
     assert sub["university"] == "Universität | <b>Köln</b> @team"
+    assert sub["found_via"] == "invited" and sub["notes"] == "I grade essays with LLMs"
     assert intake.handle(issue())[1]  # a second identical form is refused
 
 

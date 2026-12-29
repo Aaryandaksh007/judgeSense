@@ -293,7 +293,7 @@ def test_pooled_board_deterministic_and_escaped(tmp_path):
     assert first == [(tmp_path / "community" / n).read_bytes() for n in names]
     md = first[0].decode()
     assert data["judges"][0]["scores"]["factuality"]["n_rows"] == 100
-    assert "(verified)" in md and "| claude-haiku | -0.044" in md
+    assert "(email confirmed)" in md and "(verified)" not in md and "| claude-haiku | -0.044" in md
     assert suggest.done_models(tmp_path) == {"fake:1b"}
 
 
@@ -424,3 +424,15 @@ def test_submit_stub(tmp_path):
     assert out[-1] == submit.EMAIL_NOTE
     calls.clear()
     assert submit.submit(folder, runner=stub, ask=lambda _: "n", out=out.append) is None and not calls
+
+
+def test_found_via_is_checked_and_optional(tmp_path):
+    folder = make(tmp_path)
+    sub, lines = read(folder)
+    assert sub["found_via"] == "not_said"
+    del sub["found_via"]  # runs made with the first released version
+    write(folder, sub, lines)
+    assert validate.validate_dir(folder) == []
+    for bad in ("elsewhere", ["invited"], None):
+        write(folder, {**sub, "found_via": bad}, lines)
+        assert any("found_via" in e for e in validate.validate_dir(folder))

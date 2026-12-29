@@ -30,6 +30,10 @@ SUB_KEYS = {"schema_version", "id", "set", "share", "github", "mode", "calls", "
             "max_tokens", "thinking", "system_prompt_sha256", "data_sha256", "started_at", "finished_at",
             "ai_assistance", "vendor_tie", *SAFE_TEXT, *OPEN_TEXT}
 
+# Added after launch, so a run made with the first version may lack it.
+OPTIONAL_KEYS = {"found_via"}
+FOUND_VIA = ("knows_maintainer", "invited", "found_it", "not_said")
+
 
 class Bad(ValueError):
     pass
@@ -122,8 +126,9 @@ def check_submission(sub: dict, folder_name: str, author: str | None, allow_smok
     errors: list[str] = []
     if SUB_KEYS - set(sub):
         errors.append(f"submission.json is missing keys: {', '.join(sorted(SUB_KEYS - set(sub)))}")
-    if set(sub) - SUB_KEYS:
-        errors.append(f"submission.json has {len(set(sub) - SUB_KEYS)} unexpected key(s)")
+    extra = set(sub) - SUB_KEYS - OPTIONAL_KEYS
+    if extra:
+        errors.append(f"submission.json has {len(extra)} unexpected key(s)")
     if errors:
         return errors
     mode, set_name, share = sub["mode"], sub["set"], sub["share"]
@@ -189,6 +194,8 @@ def check_submission(sub: dict, folder_name: str, author: str | None, allow_smok
             errors.append("no call has a duration, which a real run would have")
     if sub["ai_assistance"] not in ("none", "setup", "full"):
         errors.append('ai_assistance must be "none", "setup" or "full"')
+    if sub.get("found_via", "not_said") not in FOUND_VIA:
+        errors.append("found_via must be one of " + ", ".join(FOUND_VIA))
     if type(sub["vendor_tie"]) is not bool:
         errors.append("vendor_tie must be true or false")
     if sub["system_prompt_sha256"] != core.SYSTEM_PROMPT_SHA256:

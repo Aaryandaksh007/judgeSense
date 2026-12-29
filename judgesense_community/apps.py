@@ -119,7 +119,7 @@ def make_id(model: str, github: str, set_name: str, share: int | None) -> str:
 
 
 def base_submission(set_name, share, github, university, company, mode, model, ai_assistance="none",
-                    vendor_tie=False, notes="") -> dict:
+                    vendor_tie=False, notes="", found_via="not_said") -> dict:
     return {"schema_version": 1, "id": make_id(model, github, set_name, share), "set": set_name,
             "share": share, "github": github, "university": free_text(university),
             "company": free_text(company), "mode": mode, "app": "", "model": model,
@@ -128,6 +128,7 @@ def base_submission(set_name, share, github, university, company, mode, model, a
             "system_prompt_sha256": core.SYSTEM_PROMPT_SHA256, "data_sha256": core.data_digests(set_name),
             "harness_version": __version__, "started_at": now(), "finished_at": "",
             "ai_assistance": ai_assistance, "vendor_tie": bool(vendor_tie), "notes": safe(notes, 300),
+            "found_via": found_via,
             "calls": []}
 
 
@@ -148,7 +149,8 @@ def share_prompts(k: int) -> tuple[str, str]:
 def build_submission(dest_root, *, mode: str, app: str, model: str, share: int | None, github: str,
                      university: str = "", company: str = "", replies: list[str], calls: list | None = None,
                      ai_assistance: str = "none", notes: str = "", vendor_tie: bool = False,
-                     set_name: str = "share", started_at: str | None = None) -> Path:
+                     set_name: str = "share", started_at: str | None = None,
+                     found_via: str = "not_said") -> Path:
     """Write <dest_root>/community/results/<id>/ from four raw replies (a, b, a_repeat, b_repeat)."""
     if mode not in ("app", "manual"):
         raise ValueError('mode must be "app" or "manual"')
@@ -170,7 +172,7 @@ def build_submission(dest_root, *, mode: str, app: str, model: str, share: int |
                              "Ask again in a new chat and paste the whole reply.")
         answers.append(got)
     sub = base_submission(set_name, share, github, university, company, mode, model, ai_assistance,
-                          vendor_tie, notes)
+                          vendor_tie, notes, found_via)
     calls = calls or [{}] * 4
     sub["calls"] = [{**{k: c.get(k) for k in ("ms", "input_tokens", "output_tokens", "model_reported")},
                      "reply_sha256": hashlib.sha256(str(text).encode("utf-8", "replace")).hexdigest()}

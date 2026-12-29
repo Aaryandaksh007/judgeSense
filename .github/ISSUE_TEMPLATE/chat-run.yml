@@ -70,6 +70,16 @@ body:
     attributes:
       label: Company
       description: Shown next to your name on the leaderboard. Leave empty if you prefer.
+  - type: dropdown
+    id: found
+    attributes:
+      label: How did you come to this project?
+      options: ["I know someone who works on it", "Someone invited me", "I found it myself"]
+  - type: input
+    id: why
+    attributes:
+      label: What made you want to run this?
+      description: In your own words. It is published with your run.
   - type: checkboxes
     id: ok
     attributes:

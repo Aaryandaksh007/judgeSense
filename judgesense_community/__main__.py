@@ -34,7 +34,9 @@ def parser() -> argparse.ArgumentParser:
         r.add_argument("--think", default="off", choices=["on", "off"])
         r.add_argument("--ai-assistance", default="none", choices=["none", "setup", "full"])
         r.add_argument("--vendor-tie", action="store_true", help="you have a tie to the model's vendor")
-        r.add_argument("--notes", default="")
+        r.add_argument("--notes", help="why you ran this, in your own words (public)")
+        r.add_argument("--found-via", choices=validate.FOUND_VIA,
+                       help="how you came to the project (public)")
         r.add_argument("--yes", action="store_true", help="do not ask for confirmation")
         r.add_argument("--no-submit", action="store_true")
     sp.add_parser("suggest", help="list models nobody has run yet, smallest first")
@@ -109,6 +111,12 @@ def go(a, submit_after: bool, ask=input, root: Path = core.REPO_ROOT) -> int:
             a.university = ask("University (press Enter to skip): ")
         if a.company is None:
             a.company = ask("Company (press Enter to skip): ")
+        if a.found_via is None:
+            print("How did you come to this project? 1 I know someone who works on it, 2 someone invited me, "
+                  "3 I found it myself")
+            a.found_via = dict(zip("123", validate.FOUND_VIA)).get(ask("Number (press Enter to skip): ").strip())
+        if a.notes is None:
+            a.notes = ask("What made you want to run this? (public, press Enter to skip): ")
     if a.app:
         mode, name = "app", a.app
         model = a.model or apps.DEFAULT_MODEL[a.app] or f"{a.app}-default"
@@ -121,8 +129,8 @@ def go(a, submit_after: bool, ask=input, root: Path = core.REPO_ROOT) -> int:
         share = suggest.next_share({"mode": mode, "app": name, "model": model}, a.github, root)
         print(f"Your share: {share} of {core.SHARES}")
     folder = run.run(mode, model, a.github, a.set_name, share, a.university or "", a.company or "",
-                     name, a.server, a.base_url, a.think, None, a.ai_assistance, a.vendor_tie, a.notes,
-                     root=root, wait=ask if interactive else None)
+                     name, a.server, a.base_url, a.think, None, a.ai_assistance, a.vendor_tie, a.notes or "",
+                     root=root, wait=ask if interactive else None, found_via=a.found_via or "not_said")
     errors = validate.validate_dir(folder, a.github, folder.parent, allow_smoke=a.set_name == "smoke")
     if errors:
         print("\n".join(f"ERROR: {e}" for e in errors))

@@ -15,7 +15,7 @@ from .validate import load_replies, load_submission, validate_dir
 OWNER = "rohithreddybc"
 REPO = f"{OWNER}/judgeSense"
 UPLOAD_URL = f"https://github.com/{REPO}/upload/main/community/results"
-EMAIL_NOTE = ("To get the verified mark next to your affiliation, email rohithreddybc@gmail.com from your "
+EMAIL_NOTE = ("To have \"email confirmed\" shown next to your affiliation, email rohithreddybc@gmail.com from your "
               "university or company address with your GitHub name.")
 HELP = ("The GitHub CLI is needed. Install it from https://cli.github.com and run `gh auth login`.\n"
         f"Or upload your run folder in the browser: {UPLOAD_URL}")

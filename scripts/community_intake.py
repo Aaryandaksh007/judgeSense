@@ -22,12 +22,15 @@ from scripts.community_ci import (LEADERBOARD, REPO, clean, gh, listing,  # noqa
 
 LABEL = "chat-run"
 MAX_RUNS_PER_PERSON = 10
+FOUND = {"I know someone who works on it": "knows_maintainer", "Someone invited me": "invited",
+         "I found it myself": "found_it"}
 RESULTS = ROOT / "community" / "results"
 FIELDS = {
     "share": "Share", "app": "Chat app", "model": "Model name shown in the app",
     "r1": "Prompt 1, first reply", "r2": "Prompt 2, first reply",
     "r3": "Prompt 1, second reply (new chat)", "r4": "Prompt 2, second reply (new chat)",
-    "university": "University", "company": "Company", "ok": "Before you submit",
+    "university": "University", "company": "Company",
+    "found": "How did you come to this project?", "why": "What made you want to run this?", "ok": "Before you submit",
 }
 
 
@@ -76,6 +79,7 @@ def handle(issue: dict) -> tuple[str | None, list[str]]:
                 Path(tmp), mode="manual", app=plain(form["app"], 40), model=plain(form["model"], 60),
                 share=int(form["share"]), github=login,
                 university=one_line(form["university"], 150), company=one_line(form["company"], 150),
+                found_via=FOUND.get(form["found"], "not_said"), notes=one_line(form["why"], 300),
                 replies=[form["r1"], form["r2"], form["r3"], form["r4"]])
         except ValueError as exc:
             return None, [str(exc)]
