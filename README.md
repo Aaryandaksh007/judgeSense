@@ -6,6 +6,15 @@ A framework for quantifying prompt sensitivity in LLM-as-a-Judge evaluation syst
 [![Dataset](https://img.shields.io/badge/dataset-HuggingFace-orange.svg)](https://huggingface.co/datasets/Rohithreddybc/judgesense-benchmark)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Good first issues](https://img.shields.io/github/issues/rohithreddybc/judgeSense/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue)
+
+**We're looking for contributors.** Paste this into Claude Code or Codex, and it adds one test run under your name. It uses about four messages and no API key, and asks you before it publishes anything.
+
+```text
+Help me add one run to JudgeSense. Follow the steps for AI assistants on this page: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
+```
+
+You can also use [a free local model or any chat website](CONTRIBUTE_WITH_AI.md), or fix [a small starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue). See [who has contributed so far](community/MERGES.md).
 
 ---
 
