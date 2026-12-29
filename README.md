@@ -23,7 +23,7 @@ dataset this release replaces; see [ERRATA.md](ERRATA.md).
 
 ## Add your own judge
 
-**[Run one share in about four messages](CONTRIBUTE_WITH_AI.md)** with the assistant you already use, or with a free model on your computer. If you only have a chat window, [paste the replies into a form](https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml) and install nothing. No API key is needed. Results that pass the automatic checks appear on the **[community leaderboard](community/LEADERBOARD.md)** with your name, university and company.
+**[Run one share in about four messages](CONTRIBUTE_WITH_AI.md)** with the assistant you already use, or with a free model on your computer. If you only have a chat window, [paste the replies into a form](https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml) and install nothing. No API key is needed. Results that pass the automatic checks appear on the **[community leaderboard](community/LEADERBOARD.md)** with your name, university and company. Everything merged so far is in the **[contribution table](community/MERGES.md)**.
 
 ![Agreement of 25 LLM judges with themselves on 250 coherence items. Repeating the same prompt gives high agreement for most judges. Changing only the wording lowers it, by up to 33 points.](community/assets/wording_vs_repeat.png)
 

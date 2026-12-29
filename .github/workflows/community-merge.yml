@@ -52,12 +52,15 @@ jobs:
           python scripts/community_intake.py
       - name: Rebuild the leaderboard
         if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if python scripts/community_ci.py quiet; then echo "quiet hours"; exit 0; fi
           git fetch --quiet origin main && git checkout --quiet -B main origin/main
           pip install --quiet "numpy>=1.26,<3"
           python -m judgesense_community board
-          git add community/LEADERBOARD.md community/leaderboard.json community/CONTRIBUTORS.md community/order.json
+          python scripts/community_merges.py
+          git add community/LEADERBOARD.md community/leaderboard.json community/CONTRIBUTORS.md community/order.json community/MERGES.md
           if git diff --cached --quiet; then echo "leaderboard unchanged"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

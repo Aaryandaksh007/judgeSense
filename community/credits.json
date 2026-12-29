@@ -8,5 +8,10 @@
     "github": "beartester34",
     "what": "Community reviewer",
     "link": "https://github.com/rohithreddybc/judgeSense/issues/2"
+  },
+  {
+    "github": "borasarii",
+    "what": "Scorer now reports duplicate pair_ids",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/16"
   }
 ]
