@@ -1,0 +1,79 @@
+name: Add a run from any chat app
+description: No install. Paste two prompts into ChatGPT, Gemini, Claude or another chat, and paste the replies here.
+title: "Chat run"
+labels: ["chat-run"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        1. Pick a share from 1 to 10 and open its two prompts: [community/prompts](https://github.com/rohithreddybc/judgeSense/tree/main/community/prompts).
+        2. Paste prompt 1 into a **new** chat and copy the whole reply into the first box. Do the same with prompt 2.
+        3. Do both once more, each in a **new** chat. That shows how steady the model is when nothing changes.
+
+        Use the same model for all four. Copy the replies exactly, even if they look wrong.
+  - type: dropdown
+    id: share
+    attributes:
+      label: Share
+      options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Chat app
+      placeholder: ChatGPT
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model name shown in the app
+      description: As exact as you can. Write "default" if the app doesn't show one.
+    validations:
+      required: true
+  - type: textarea
+    id: r1
+    attributes:
+      label: Prompt 1, first reply
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: r2
+    attributes:
+      label: Prompt 2, first reply
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: r3
+    attributes:
+      label: Prompt 1, second reply (new chat)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: r4
+    attributes:
+      label: Prompt 2, second reply (new chat)
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: university
+    attributes:
+      label: University
+      description: Shown next to your name on the leaderboard. Leave empty if you prefer.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: Shown next to your name on the leaderboard. Leave empty if you prefer.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you submit
+      options:
+        - label: The replies are exactly what the model wrote, and they can be published under CC BY 4.0 with my GitHub name and the affiliation above.
+          required: true

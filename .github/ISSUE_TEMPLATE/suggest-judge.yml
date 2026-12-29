@@ -1,0 +1,10 @@
+name: Suggest a judge or an idea
+description: A model worth testing, or a way to make the benchmark better
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: For a model, give its name, where it can be downloaded or used, and why it is interesting.
+    validations:
+      required: true

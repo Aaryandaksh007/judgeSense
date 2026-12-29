@@ -1,0 +1,191 @@
+"""Command line: python -m judgesense_community go"""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from . import apps, board, core, run, submit, suggest, validate
+
+
+def parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="python -m judgesense_community",
+                                description="Run a judge on JudgeSense and share the result. No API keys.")
+    sp = p.add_subparsers(dest="command", required=True)
+    for name, text in (("go", "guided: pick an engine, run a share, check it, submit it"),
+                       ("run", "the same as go, without submitting")):
+        r = sp.add_parser(name, help=text)
+        engine = r.add_mutually_exclusive_group()
+        engine.add_argument("--app", choices=sorted(apps.ADAPTERS), help="your own assistant app")
+        engine.add_argument("--local-model", help="a model on this computer")
+        engine.add_argument("--manual", nargs="?", const="manual", metavar="ASSISTANT",
+                            help="copy and paste into any chat")
+        r.add_argument("--model", help="model name for --app or --manual")
+        r.add_argument("--share", type=int, choices=range(1, core.SHARES + 1), metavar="1-10")
+        r.add_argument("--set", dest="set_name", default="share", choices=["smoke", "share", "full"])
+        r.add_argument("--github", help="your GitHub user name")
+        r.add_argument("--university", help="optional")
+        r.add_argument("--company", help="optional")
+        r.add_argument("--server", default="ollama", choices=["ollama", "openai"])
+        r.add_argument("--base-url", help="local server only (localhost or 127.0.0.1)")
+        r.add_argument("--think", default="off", choices=["on", "off"])
+        r.add_argument("--ai-assistance", default="none", choices=["none", "setup", "full"])
+        r.add_argument("--vendor-tie", action="store_true", help="you have a tie to the model's vendor")
+        r.add_argument("--notes", default="")
+        r.add_argument("--yes", action="store_true", help="do not ask for confirmation")
+        r.add_argument("--no-submit", action="store_true")
+    sp.add_parser("suggest", help="list models nobody has run yet, smallest first")
+    q = sp.add_parser("prompts", help="write the paste-ready prompts of all 10 shares")
+    q.add_argument("--root", default=str(core.REPO_ROOT), help="default: this repository")
+    v = sp.add_parser("validate", help="check a run folder")
+    v.add_argument("path")
+    v.add_argument("--author", help="GitHub name of the pull request author")
+    s = sp.add_parser("score", help="print the metrics of a run folder (needs numpy)")
+    s.add_argument("path")
+    b = sp.add_parser("board", help="rebuild the leaderboard (needs numpy)")
+    b.add_argument("--root", default=str(core.REPO_ROOT), help="default: this repository")
+    u = sp.add_parser("submit", help="open a pull request with a run folder")
+    u.add_argument("path")
+    u.add_argument("--yes", action="store_true")
+    return p
+
+
+def _gh_login() -> str:
+    try:
+        p = subprocess.run(["gh", "api", "user", "--jq", ".login"], capture_output=True, text=True, timeout=15)
+        return p.stdout.strip() if p.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def _menu(a, ask) -> None:
+    """Fill in the engine from a numbered menu of what this computer has."""
+    options = [(f"{name} app, your own login: about 4 messages", "app", name)
+               for name in apps.ADAPTERS if shutil.which(name)]
+    options += [(f"local model {m}: about 200 short local calls, free", "local_model", m)
+                for m in run.ollama_models(a.base_url or run.OLLAMA_URL)]
+    options.append(("any chat (ChatGPT, Gemini, ...): copy and paste 4 messages", "manual", "manual"))
+    for i, (label, _, _) in enumerate(options, 1):
+        print(f"  {i}. {label}")
+    choice = ""
+    while not (choice.isdigit() and 1 <= int(choice) <= len(options)):
+        choice = ask("Choose a number: ").strip()
+    _, attr, value = options[int(choice) - 1]
+    setattr(a, attr, value)
+    if attr == "manual":
+        a.manual = ask("Which assistant will you paste into? ").strip() or "manual"
+
+
+def go(a, submit_after: bool, ask=input, root: Path = core.REPO_ROOT) -> int:
+    interactive = sys.stdin is not None and sys.stdin.isatty()
+    submit_after = submit_after and not a.no_submit and a.set_name != "smoke"
+    if interactive and not (a.app or a.local_model or a.manual):
+        _menu(a, ask)
+    if not a.github:
+        default = _gh_login()
+        if interactive:
+            a.github = ask(f"GitHub user name{f' [{default}]' if default else ''}: ").strip() or default
+        else:
+            a.github = default
+    if interactive and a.manual and not a.model:
+        a.model = ask("Model name as the chat shows it: ").strip()
+    missing = []
+    if not (a.app or a.local_model or a.manual):
+        missing.append("an engine: --app, --local-model or --manual")
+    if not a.github:
+        missing.append("--github")
+    if a.manual and not a.model:
+        missing.append("--model")
+    if not interactive and submit_after and not a.yes:
+        missing.append("--yes or --no-submit")
+    if missing:
+        print("Missing: " + "; ".join(missing), file=sys.stderr)
+        return 2
+    if interactive:
+        if a.university is None:
+            a.university = ask("University (press Enter to skip): ")
+        if a.company is None:
+            a.company = ask("Company (press Enter to skip): ")
+    if a.app:
+        mode, name = "app", a.app
+        model = a.model or apps.DEFAULT_MODEL[a.app] or f"{a.app}-default"
+    elif a.local_model:
+        mode, name, model = "local", "", a.local_model
+    else:
+        mode, name, model = "manual", apps.safe(a.manual, 60) or "manual", apps.safe(a.model, 120)
+    share = a.share
+    if a.set_name == "share" and share is None:
+        share = suggest.next_share({"mode": mode, "app": name, "model": model}, a.github, root)
+        print(f"Your share: {share} of {core.SHARES}")
+    folder = run.run(mode, model, a.github, a.set_name, share, a.university or "", a.company or "",
+                     name, a.server, a.base_url, a.think, None, a.ai_assistance, a.vendor_tie, a.notes,
+                     root=root, wait=ask if interactive else None)
+    errors = validate.validate_dir(folder, a.github, folder.parent, allow_smoke=a.set_name == "smoke")
+    if errors:
+        print("\n".join(f"ERROR: {e}" for e in errors))
+        return 1
+    if submit_after:
+        submit.submit(folder, a.yes, ask=ask)
+    else:
+        print(submit.summary(folder))
+        if a.set_name != "smoke":
+            print(f"To share it: python -m judgesense_community submit {folder.as_posix()}")
+    return 0
+
+
+def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    a = parser().parse_args(argv)
+    try:
+        if a.command in ("go", "run"):
+            return go(a, a.command == "go")
+        if a.command == "suggest":
+            models = suggest.suggest()
+            for m in models:
+                print(f"{m['model']}  {m['size_gb']} GB  {m.get('fits', '')}")
+            if not models:
+                print("No suggestions left. Any model your computer can run is welcome.")
+        elif a.command == "prompts":
+            print(f"Wrote {apps.write_prompts(a.root).as_posix()}/")
+        elif a.command == "validate":
+            path = Path(a.path).resolve()
+            existing = path.parent if path.parent.name == "results" else core.REPO_ROOT / "community" / "results"
+            errors = validate.validate_dir(a.path, a.author, existing)
+            for e in errors:
+                print(f"ERROR: {e}")
+            print("Valid." if not errors else f"{len(errors)} problem(s) found.")
+            return 1 if errors else 0
+        elif a.command == "score":
+            errors = validate.validate_dir(a.path, allow_smoke=True)
+            if errors:
+                print("\n".join(f"ERROR: {e}" for e in errors))
+                return 1
+            sub = validate.load_submission(a.path)
+            rows = {r["pair_id"]: r for r in core.load_rows(sub["set"], sub["share"])}
+            replies = {r["pair_id"]: r for r in validate.load_replies(a.path)}
+            for task, s in core.score(rows, replies, core.SET_TASKS[sub["set"]]).items():
+                print(task, {k: round(v, 4) if isinstance(v, float) else v for k, v in s.items()})
+        elif a.command == "board":
+            data = board.build(a.root)
+            print(f"{len(data['runs'])} community run(s). Wrote {(Path(a.root) / 'community').as_posix()}/")
+        elif a.command == "submit":
+            submit.submit(a.path, a.yes)
+    except run.Missing as e:
+        print(f"Next step: {e}", file=sys.stderr)
+        return 2
+    except (run.RunError, submit.SubmitError, ValueError, OSError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    except (KeyboardInterrupt, EOFError):
+        print("Stopped. Run the same command again to resume.", file=sys.stderr)
+        return 130
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

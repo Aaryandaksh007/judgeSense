@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add a judge result with your AI assistant
+    url: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
+    about: You don't need an issue for this. Follow the guide and open a pull request.
+  - name: Ask a question
+    url: https://github.com/rohithreddybc/judgeSense/discussions
+    about: Questions and ideas are welcome in Discussions.

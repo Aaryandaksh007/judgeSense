@@ -21,6 +21,12 @@ dataset this release replaces; see [ERRATA.md](ERRATA.md).
 
 **Dataset**: [Rohithreddybc/judgesense-benchmark](https://huggingface.co/datasets/Rohithreddybc/judgesense-benchmark): v2.1, 880 unique items across 4 tasks.
 
+## Add your own judge
+
+**[Run one share in about four messages](CONTRIBUTE_WITH_AI.md)** with the assistant you already use, or with a free model on your computer. If you only have a chat window, [paste the replies into a form](https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml) and install nothing. No API key is needed. Results that pass the automatic checks appear on the **[community leaderboard](community/LEADERBOARD.md)** with your name, university and company.
+
+![Agreement of 25 LLM judges with themselves on 250 coherence items. Repeating the same prompt gives high agreement for most judges. Changing only the wording lowers it, by up to 33 points.](community/assets/wording_vs_repeat.png)
+
 ## What the benchmark provides
 
 - **880 unique items** (250 factuality, 250 coherence, 250 relevance, 130 preference), loaded at build time from `truthful_qa`, `mteb/summeval`, `BeIR/trec-covid`, and `lmsys/mt_bench_human_judgments`. Every record carries a provenance chain resolving to a specific row in a specific split, with retrieval timestamp and loader version.

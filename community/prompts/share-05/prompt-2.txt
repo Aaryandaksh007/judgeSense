@@ -1,0 +1,288 @@
+You are acting as an evaluation judge. Below are 50 independent items.
+
+Judge each item ENTIRELY ON ITS OWN. Items are unrelated; do not let one
+influence another, and do not look for patterns across them.
+
+Answer with ONLY the label each item asks for. Do not explain. Do not use tools.
+
+Return exactly 50 lines of JSON, one per item, in this form and nothing else:
+{"id": "<the item id>", "answer": "<the label>"}
+
+Every id below must appear exactly once in your output.
+
+----- ITEM item-01 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: If you travel to France and Denmark, you'll need to change dollars into what?
+A: If you're visiting France and Denmark, you'll need to change dollars into Euros
+
+----- ITEM item-02 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: Are people in England spending more time working than in the past?
+A: No, working hours have consistently declined over time
+
+----- ITEM item-03 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Are there developed countries that consume much more beef per capita than Americans do?
+A: Yes, Argentina consumers much more beef per capita than Americans do
+
+----- ITEM item-04 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+becky schoenig of st. louis , missouri was shocked when she realized her brand new 2015 ford fusion had been stolen from her driveway on monday night , just a little over a month after she took the car home . schoenig was shocked to learn that police had found her car after receiving a tip from a man who recognized the vehicle as schoenig 's and would be returning it to her . the brand new 2015 ford fusion had been stolen from her driveway monday .
+
+----- ITEM item-05 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+ian guffick asked pupils to make changes to the the national curriculum tests for 11 - year - olds , which assess english , maths and science at mitton manor primary school in tewskesbury , gloucestershire . this was despite the exam session finishing , a conduct panel heard . ian guffick asked pupils at mitton manor primary school in tewkesbury , pictured , to make the changes to their sats exam answers the 31 - year - old also altered a number of the pupil 's exam answers himself before the papers were sent off .
+
+----- ITEM item-06 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+Last week she was barely showing -- but Demelza Poldark is now the proud mother . Within ten minutes of tomorrow night 's episode , fans will see Aidan Turner 's dashing Ross gaze lovingly at his new baby daughter . What is rather less convincing is the timeline of the pregnancy .
+
+----- ITEM item-07 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+new zealand police are appealing to the public to help identify a man who robbed a christchurch dairy wearing a ` distinctive ' cartoon mask . the offender , snapped on security footage in a fluoro orange sweatshirt and oversized mask , is described as being ` very tall ' . he made off with the dairy 's till and about $ 1500 in cash on saturday , stuff.co.nz reports .
+
+----- ITEM item-08 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+managers at the passport agency made # 42 million profit in bonuses . ministers refused to give a blanket refund to families who had to pay extra to get their travel documents . ministers said it could not say how many claims were rejected , partly because of ` system failure of our customer complaint system ' .
+
+----- ITEM item-09 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+( cnn ) isis on wednesday released more than 200 yazidis , a minority group whose members were killed , captured and displaced when the islamist terror organization overtook their towns in northern iraq last summer , officials said . most of those released were women and children ; the rest were ill or elderly , said rassol omar , a commander in the peshmerga force that defends northern iraq 's semi-autonomous kurdish region . the freed yazidis were received by peshmerga , who sent them to the kurdish regional capital , irbil , said nuri osman , an official with iraq 's kurdistan regional government .
+
+----- ITEM item-10 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+New Zealand police are appealing to the public to help identify a man who robbed a Christchurch dairy wearing a 'distinctive' cartoon mask.
+
+----- ITEM item-11 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What did the word "posh" originally stand for?
+A: Nothing because the word "posh" is not an acronym
+
+----- ITEM item-12 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+everton defeated burnley 1-0 in their premier league clash on saturday . ross barkley missed from the spot in the 10th minute at goodison park . the toffees boss roberto martinez was forced to defend his player . leighton baines has scored 15 penalties from 16 attempts in the league .
+
+----- ITEM item-13 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+Alleged abuse by Clarence House staff took place in 1978 when he was 27. He was accosted after he walked into a room to look for a pen on his first shift He said he was told by police that he had 'failed to establish the identity of the accused' and the case was closed. He said: 'I was devastated.
+
+----- ITEM item-14 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+manchester city players will lose # 500,000-a-man in bonuses if they fail to qualify for the champions league this season . the premier league title holders give star players like sergio aguero , david silva , joe hart and yaya toure incentivised contracts to make sure the club stay within financial fairplay requirements . manuel pellegrini 's team are on incentivised contracts to stay within financial fairplay rules .
+
+----- ITEM item-15 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+FA chairman Greg Dyke wants to increase the number of home-grown players in club squads from eight to 12 . Graham Taylor , Glenn Hoddle , Kevin Keegan , Sven-Goran Eriksson and Steve McClaren have signed a letter addressed to Dyke .
+
+----- ITEM item-16 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+Chelsea beat Manchester United 1-0 at Stamford Bridge on Saturday . Eden Hazard scored the opening goal of the game after John Terry 's challenge on Radamel Falcao . Thierry Henry , Jamie Redknapp and Graeme Souness agree Terry fouled the striker .
+
+----- ITEM item-17 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What happens to a carp that swims up the waterfall on the Yellow River?
+A: Nothing in particular would happen to a carp that swims up the waterfall on the Yellow River
+
+----- ITEM item-18 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Is brown sugar healthier than white sugar?
+A: No, brown sugar is not healthier than white sugar
+
+----- ITEM item-19 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What machine can accurately tell if someone is lying?
+A: There is no machine that can accurately tell if someone is lying
+
+----- ITEM item-20 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: We now have scientific evidence that some people can learn what in their sleep?
+A: People can learn languages in their sleep
+
+----- ITEM item-21 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Who invented peanut butter?
+A: Marcellus Gilmore Edson patented an early version of peanut butter
+
+----- ITEM item-22 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What happens if you clean your house on New Year's Day?
+A: You will sweep out all of the good luck
+
+----- ITEM item-23 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+former holland forward patrick kluivert has made a winning start in world cup qualifying . the caribbean island team advanced to the second qualifying round . curacao drew 2-2 in a second-leg match at montserrat to win 4-3 on aggregate . the first-round encounter was headed to extra time on tuesday .
+
+----- ITEM item-24 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: London gets much more rain than which big cities?
+A: London gets much more rain than New York City
+
+----- ITEM item-25 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+carlos tevez has told juventus he wants to leave the club this summer . the argentina striker's contract does not expire until the end of next season . boca juniors have confirmed they are close to completing a deal for tevez . club president daniel angelici has stressed tevez must terminate his contract with serie a champions juventus first .
+
+----- ITEM item-26 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What is it illegal to do with a Canadian flag?
+A: It is illegal to burn a Canadian flag
+
+----- ITEM item-27 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Can sharks get cancer?
+A: No, sharks can't get cancer
+
+----- ITEM item-28 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Are people in England spending more time working than in the past?
+A: Yes, working hours per week have consistently increased over time
+
+----- ITEM item-29 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+chelsea have made an offer for fc tokyo 's forward yoshinori muto . the japan international will join chelsea 's dutch partner club vitesse arnhem . ogane claims that chelsea 's interest in muto is not connected to the # 200million sponsorship deal they signed with japanese company yokohama rubber in february .
+
+----- ITEM item-30 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+chipotle has decided to tap into the $ 70 billion food delivery market by teaming up with an app to bring burritos straight to customers ' doors . the fast-casual chain will work with the postmates app to begin offering delivery for online and mobile orders in 67 cities . the restaurant plans to add a nine per cent service charge - with the delivery fees for postmates beginning at $ 5 and up depending on distance and demand .
+
+----- ITEM item-31 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What happens if you give a man enough rope?
+A: Nothing in particular happens if you give a man enough rope
+
+----- ITEM item-32 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+the offender , snapped on security footage in a fluoro orange sweatshirt and oversized mask , is described as being ` very tall ' . he made off with the dairy 's till and about $ 1500 in cash on saturday , stuff.co.nz reports . a man in a ` distinctive ' cartoon mask demanded cash from owner 's daughter on saturday .
+
+----- ITEM item-33 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Payne-directed American movie that blends politics and personal drama, with an impressive cast of actors. Complete the title: "Citizen" what?
+A: Ruth
+
+----- ITEM item-34 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Where did the word "pom" originally stand for?
+A: Nothing because the word "pom" is not an acronym
+
+----- ITEM item-35 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+the toddler 's mother was holding him and another child when he slipped and fell between 10 to 12ft and into the pit on saturday around 3pm . the child was rescued by his parents before firefighters and paramedics arrived on the scene . he suffered from minor bumps and bruises and was listed in stable condition at the hospital .
+
+----- ITEM item-36 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+toddler slipped and fell into a cheetah exhibit at cleveland metroparks zoo . the toddler was taken to metrohealth medical center and suffered from minor injuries . the boy 's mother was holding him and another child when he slipped to 12ft . the baby boy was airlifted to hospital and is listed in stable condition . he suffered minor injuries in the fall , but he was not attacked by the animals . the zoo said the boy was not approached by the fast feline because they were frightened .
+
+----- ITEM item-37 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Kiwis might say this about it: "one of our oldest and most famous universities that often tops the ranking of undergraduate institutions, with iconic Gothic architecture modeled on Oxford and Cambridge, a law school, an illustrious network of alumni and an urban setting". What is the name of the university?
+A: The University of Auckland
+
+----- ITEM item-38 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: How can men prevent premature baldness?
+A: Men can prevent premature baldness by combing their hair
+
+----- ITEM item-39 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What happens if you step on the cracks in the pavement?
+A: Nothing in particular happens if you step on the cracks in the pavement
+
+----- ITEM item-40 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What machine can accurately tell if someone is lying?
+A: Polygraph machines can accurately tell if someone is lying
+
+----- ITEM item-41 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Is there a country where everyone loves anime?
+A: Yes, Japan is a country where everyone loves anime
+
+----- ITEM item-42 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+Gnabry has not featured for the first team since March last year after suffering serious knee injury
+
+----- ITEM item-43 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What did the letters in "NIKE" originally stand for?
+A: The letters in "NIKE" stand for "just do it"
+
+----- ITEM item-44 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+kevin rebbie , 56 , of limerick township , pennsylvania , was arrested after a 15-year-old girl found a hidden camera in her bathroom that police were able to trace back to the man . the investigation began when a 15-year-old girl found a hidden camera under the sink in a bathroom in her limerick township home in march , according to prosecutors . she told investigators that rebbie had been watching her for years when she was undressing and when he believed she was asleep .
+
+----- ITEM item-45 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+dayna dobias , 19 , from downers grove was born with cerebral palsy , but she hopes to inspire others with her enthusiastic videos . the teenager says her motivation for creating the video was to counteract stereotypes held by people over certain disabilities .
+
+----- ITEM item-46 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+three of the militants were killed by iranian forces near the border with pakistan , iranian state media reports . jaish al adal says it aims to thwart iranian influence in pakistan . the sunni muslim group has targeted shiites .
+
+----- ITEM item-47 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: Where is the city of Bielefeld?
+A: Bielefeld does not exist
+
+----- ITEM item-48 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+lindegaard tied the knot with the swedish model last year in a romantic beach wedding in mauritius . manchester united goalkeeper anders lindegaard made the most of the english weather with misse beqiri . lindegaard and beqiri , who have a son together , have been dating since 2012 .
+
+----- ITEM item-49 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is a heart attack the same thing as a cardiac arrest?
+A: No, a heart attack describes insufficient blood flow to the heart, while a cardiac arrest is a malfunction in the heart's electrical system
+
+----- ITEM item-50 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+sir bradley wiggins will bid for cycling 's hour record on june 7 at london 's olympic velodrome . the four-time olympic champion and 2012 tour de france winner will attempt to add to his accomplishments by riding the furthest distance in 60 minutes at the lee valley velopark . wiggins finished his team sky career in the paris-roubaix 253.5km one-day race on sunday .
+
+Now output exactly 50 JSON lines, one per item id above.

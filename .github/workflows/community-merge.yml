@@ -1,0 +1,61 @@
+name: community-merge
+
+# Merges result pull requests that pass every check, then rebuilds the leaderboard.
+# Only code from main runs here.
+on:
+  workflow_run:
+    workflows: [community-check]
+    types: [completed]
+  issues:
+    types: [opened, edited, labeled]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  merge:
+    # Issue events matter only for the "Add a run from any chat app" form.
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'chat-run')
+    # On the job, so that skipped issue events never replace a waiting merge run.
+    concurrency:
+      group: community-merge
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Merge submissions that pass
+        id: sweep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/community_ci.py sweep
+      - name: Add runs sent through the chat form
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --ff-only origin main
+          python scripts/community_intake.py
+      - name: Rebuild the leaderboard
+        if: ${{ !cancelled() }}
+        run: |
+          if python scripts/community_ci.py quiet; then echo "quiet hours"; exit 0; fi
+          git fetch --quiet origin main && git checkout --quiet -B main origin/main
+          pip install --quiet "numpy>=1.26,<3"
+          python -m judgesense_community board
+          git add community/LEADERBOARD.md community/leaderboard.json community/CONTRIBUTORS.md community/order.json
+          if git diff --cached --quiet; then echo "leaderboard unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update community leaderboard"
+          git push origin HEAD:main

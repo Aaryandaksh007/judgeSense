@@ -1,0 +1,47 @@
+name: community-smoke
+
+# Runs the contributor route from start to finish with a small real model, so a
+# broken guide or runner shows up here before it reaches a contributor.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 9 * * 1"
+  pull_request:
+    paths:
+      - "judgesense_community/**"
+      - ".github/workflows/community-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  local-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Ollama and a small model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/version && break; sleep 1; done
+          ollama pull qwen2.5:1.5b
+      - name: Run one share with the standard library only
+        run: |
+          time python -m judgesense_community go --local-model qwen2.5:1.5b --share 1 \
+            --github smoke-test --university "" --company "" --no-submit --yes
+      - name: Check it the way the merge job does
+        run: |
+          python -m judgesense_community validate community/results/*--smoke-test--s1 --author smoke-test
+          pip install --quiet "numpy>=1.26,<3"
+          python -m judgesense_community score community/results/*--smoke-test--s1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-share
+          path: community/results/*--smoke-test--s1
+          if-no-files-found: ignore
