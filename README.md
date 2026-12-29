@@ -8,13 +8,49 @@ A framework for quantifying prompt sensitivity in LLM-as-a-Judge evaluation syst
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Good first issues](https://img.shields.io/github/issues/rohithreddybc/judgeSense/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue)
 
-**We're looking for contributors.** Paste this into Claude Code or Codex, and it adds one test run under your name. It uses about four messages and no API key, and asks you before it publishes anything.
+## Put your name on this page
+
+Ask an AI judge the same question in different words, and it often gives a different grade. We measured this on 25 models. Now we need many more models, and many more people to run them.
+
+**One run takes about four messages. No coding, no API key.** Paste this into Claude Code or Codex:
 
 ```text
 Help me add one run to JudgeSense. Follow the steps for AI assistants on this page: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
 ```
 
-You can also use [a free local model or any chat website](CONTRIBUTE_WITH_AI.md), or fix [a small starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue). See [who has contributed so far](community/MERGES.md).
+It does the run, shows you the result, and asks before it publishes anything.
+
+| If you have | You can |
+|---|---|
+| ChatGPT, Gemini or any other chat | [Paste two prompts and send us the replies](CONTRIBUTE_WITH_AI.md#only-a-chat-window). Nothing to install. |
+| A laptop | [Run a small free model](CONTRIBUTE_WITH_AI.md#do-it-yourself). The smallest is a 0.5 GB download. |
+| Some Python | [Fix a small starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue). |
+| A second language | [Translate the guide](https://github.com/rohithreddybc/judgeSense/issues?q=is%3Aissue+is%3Aopen+translate). |
+
+Your name goes in the table below, with your university or company if you like, and the merged contribution shows on your GitHub profile. Any model counts, including one that's already listed.
+
+<!-- community:start -->
+### Contributors
+
+**2 people have joined so far. 28 more to reach our first goal of 30.**
+
+| | Person | University or company | Added |
+|---|---|---|---|
+| <img src="https://github.com/borasarii.png?size=64" width="32" alt=""> | [borasarii](https://github.com/borasarii) |  | [code or docs #16](https://github.com/rohithreddybc/judgeSense/pull/16) |
+| <img src="https://github.com/beartester34.png?size=64" width="32" alt=""> | [beartester34](https://github.com/beartester34) | firstlightdog.com | [run #15](https://github.com/rohithreddybc/judgeSense/pull/15) |
+| | **You?** | | [Add a run](CONTRIBUTE_WITH_AI.md) |
+
+### Leaderboard
+
+A model gets its score once 4 different shares are in. One person can add one share in a few minutes.
+
+| Model | Shares in | Still needed for a score | Run by |
+|---|---|---|---|
+| haiku (claude) | 1 of 10 | 3 | rohithreddybc |
+| qwen3:8b | 1 of 10 | 3 | beartester34 |
+
+[Full leaderboard](community/LEADERBOARD.md) · [Everything merged](community/MERGES.md) · [All credits](community/CONTRIBUTORS.md)
+<!-- community:end -->
 
 ---
 
@@ -30,9 +66,9 @@ dataset this release replaces; see [ERRATA.md](ERRATA.md).
 
 **Dataset**: [Rohithreddybc/judgesense-benchmark](https://huggingface.co/datasets/Rohithreddybc/judgesense-benchmark): v2.1, 880 unique items across 4 tasks.
 
-## Add your own judge
+## What we found
 
-**[Run one share in about four messages](CONTRIBUTE_WITH_AI.md)** with the assistant you already use, or with a free model on your computer. If you only have a chat window, [paste the replies into a form](https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml) and install nothing. No API key is needed. Results that pass the automatic checks appear on the **[community leaderboard](community/LEADERBOARD.md)** with your name, university and company. Everything merged so far is in the **[contribution table](community/MERGES.md)**.
+Repeating the same prompt gives high agreement for most judges. Changing only the wording lowers it, by up to 33 points.
 
 ![Agreement of 25 LLM judges with themselves on 250 coherence items. Repeating the same prompt gives high agreement for most judges. Changing only the wording lowers it, by up to 33 points.](community/assets/wording_vs_repeat.png)
 

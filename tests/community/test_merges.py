@@ -24,3 +24,22 @@ def test_counts_outside_merges_only():
 
 def test_empty_page_renders():
     assert "| 0 | 0 | 0 | 0 |" in m.render([])
+
+
+def test_front_page_block():
+    rows = m.merged([pull(1, "Amy", "Community run: x"), pull(2, "bob", "fix")], [])
+    run = {"github": "Amy", "university": "A | <b>U</b>", "company": "", "model": "q:1b", "app": ""}
+    text = m.block(rows, {"runs": [run], "judges": [{"model": "q:1b", "app": "", "shares": [1]}]})
+    assert "2 people have joined so far. 28 more" in text and "<b>U" not in text
+    assert "| q:1b | 1 of 10 | 3 | Amy |" in text
+    page = f"top\n{m.START}\nold\n{m.END}\nbottom"
+    once = m.refresh(page, text)
+    assert "old" not in once and once.startswith("top\n") and once.endswith("\nbottom")
+    assert m.refresh(once, text) == once
+    assert m.refresh("no marks", text) == "no marks"
+
+
+def test_shipped_pages_have_the_marks():
+    for name in m.PAGES:
+        text = (m.ROOT / name).read_text(encoding="utf-8")
+        assert text.count(m.START) == 1 and text.count(m.END) == 1

@@ -1,6 +1,33 @@
 # Contributing to JudgeSense
 
-There are two ways to help. The first takes a few minutes and needs no code.
+There are two ways to help. The first takes about four messages to an AI assistant and needs no code. Paste this into Claude Code or Codex:
+
+```text
+Help me add one run to JudgeSense. Follow the steps for AI assistants on this page: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
+```
+
+<!-- community:start -->
+### Contributors
+
+**2 people have joined so far. 28 more to reach our first goal of 30.**
+
+| | Person | University or company | Added |
+|---|---|---|---|
+| <img src="https://github.com/borasarii.png?size=64" width="32" alt=""> | [borasarii](https://github.com/borasarii) |  | [code or docs #16](https://github.com/rohithreddybc/judgeSense/pull/16) |
+| <img src="https://github.com/beartester34.png?size=64" width="32" alt=""> | [beartester34](https://github.com/beartester34) | firstlightdog.com | [run #15](https://github.com/rohithreddybc/judgeSense/pull/15) |
+| | **You?** | | [Add a run](CONTRIBUTE_WITH_AI.md) |
+
+### Leaderboard
+
+A model gets its score once 4 different shares are in. One person can add one share in a few minutes.
+
+| Model | Shares in | Still needed for a score | Run by |
+|---|---|---|---|
+| haiku (claude) | 1 of 10 | 3 | rohithreddybc |
+| qwen3:8b | 1 of 10 | 3 | beartester34 |
+
+[Full leaderboard](community/LEADERBOARD.md) · [Everything merged](community/MERGES.md) · [All credits](community/CONTRIBUTORS.md)
+<!-- community:end -->
 
 ## Add a judge result
 

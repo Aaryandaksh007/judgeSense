@@ -1,5 +1,8 @@
 """Rebuilds community/MERGES.md: every merged contribution from someone other than the maintainer.
 
+Also refreshes the contributor and leaderboard tables in README.md and CONTRIBUTING.md,
+between the community:start and community:end marks.
+
     python scripts/community_merges.py      (needs the gh CLI)
 
 Pull requests count when merged. Runs sent through the chat form count when their
@@ -7,15 +10,18 @@ issue was closed as completed. Titles and names are untrusted, so they are escap
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from judgesense_community.board import escape  # noqa: E402
+from judgesense_community.board import MIN_SHARES, escape  # noqa: E402
 from scripts.community_ci import OWNER, REPO, listing  # noqa: E402
 
 GOAL = 30
+START, END = "<!-- community:start -->", "<!-- community:end -->"
+PAGES = ("README.md", "CONTRIBUTING.md")
 
 
 def merged(pulls: list[dict], forms: list[dict]) -> list[dict]:
@@ -50,10 +56,54 @@ def render(rows: list[dict]) -> str:
                               f"[starter issue](https://github.com/{REPO}/labels/good%20first%20issue).", ""])
 
 
+def block(rows: list[dict], board: dict) -> str:
+    """Contributor and leaderboard tables for the front page. Links work from the repository root."""
+    people: dict[str, dict] = {}
+    for r in rows:
+        people.setdefault(r["who"].lower(), {"who": r["who"], "rows": []})["rows"].append(r)
+    places = {}
+    for s in board.get("runs", []):
+        places[s["github"].lower()] = ", ".join(x for x in (s["university"], s["company"]) if x)
+    left = GOAL - len(people)
+    goal = f"{left} more to reach our first goal of {GOAL}." if left > 0 else f"We passed our first goal of {GOAL}."
+    joined = f"{len(people)} {'person has' if len(people) == 1 else 'people have'} joined so far."
+    out = ["### Contributors", "", f"**{joined} {goal}**", "",
+           "| | Person | University or company | Added |", "|---|---|---|---|"]
+    for key, p in sorted(people.items(), key=lambda kv: kv[1]["rows"][-1]["when"], reverse=True):
+        added = ", ".join(f"[{r['kind']} #{r['number']}]({r['url']})" for r in p["rows"][:5])
+        out.append(f"| <img src=\"https://github.com/{p['who']}.png?size=64\" width=\"32\" alt=\"\"> | "
+                   f"[{escape(p['who'])}](https://github.com/{p['who']}) | {escape(places.get(key, ''))} | {added} |")
+    out += ["| | **You?** | | [Add a run](CONTRIBUTE_WITH_AI.md) |", "",
+            "### Leaderboard", "",
+            f"A model gets its score once {MIN_SHARES} different shares are in. One person can add one share in a few "
+            "minutes.", "", "| Model | Shares in | Still needed for a score | Run by |", "|---|---|---|---|"]
+    for j in sorted(board.get("judges", []), key=lambda j: (-len(j["shares"]), j["model"])):
+        names = sorted({s["github"] for s in board["runs"] if (s["model"], s["app"]) == (j["model"], j["app"])},
+                       key=str.lower)
+        need = max(0, MIN_SHARES - len(j["shares"]))
+        app = f" ({escape(j['app'])})" if j["app"] else ""
+        out.append(f"| {escape(j['model'])}{app} | "
+                   f"{len(j['shares'])} of 10 | {need or 'scored'} | {', '.join(escape(n) for n in names)} |")
+    return "\n".join(out + ["", "[Full leaderboard](community/LEADERBOARD.md) · "
+                            "[Everything merged](community/MERGES.md) · [All credits](community/CONTRIBUTORS.md)"])
+
+
+def refresh(text: str, new: str) -> str:
+    """Replace what is between the marks. A page without exactly one pair of marks is left alone."""
+    if text.count(START) != 1 or text.count(END) != 1 or text.index(START) > text.index(END):
+        return text
+    return text[:text.index(START) + len(START)] + "\n" + new + "\n" + text[text.index(END):]
+
+
 def main() -> int:
     rows = merged(listing(f"repos/{REPO}/pulls?state=closed&base=main"),
                   listing(f"repos/{REPO}/issues?state=closed&labels=chat-run"))
     (ROOT / "community" / "MERGES.md").write_text(render(rows), encoding="utf-8", newline="\n")
+    board = json.loads((ROOT / "community" / "leaderboard.json").read_text(encoding="utf-8"))
+    for name in PAGES:
+        page = ROOT / name
+        text = page.read_bytes().decode("utf-8").replace("\r\n", "\n")
+        page.write_bytes(refresh(text, block(rows, board)).encode("utf-8"))
     print(f"{len(rows)} merged")
     return 0
 
