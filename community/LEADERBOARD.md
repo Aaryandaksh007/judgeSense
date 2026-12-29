@@ -2,7 +2,7 @@
 
 These are exploratory community runs. They are separate from the paper and its results.
 
-So far: 1 person, 1 run, 0 universities and 0 companies. Add yours: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
+So far: 2 people, 2 runs, 0 universities and 1 company. Add yours: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
 
 ## Who ran what
 
@@ -10,11 +10,13 @@ People type in their own university and company. Every run is a personal contrib
 
 | Person | University | Company | Judge | Share | Data |
 |---|---|---|---|---|---|
+| [beartester34](https://github.com/beartester34) |  | firstlightdog.com | qwen3:8b | 1 | [files](results/qwen3-8b--beartester34--s1/) |
 | [rohithreddybc](https://github.com/rohithreddybc) | not given |  | haiku (claude) | 1 | [files](results/haiku--rohithreddybc--s1/) |
 
 ## Shares needed
 
 - haiku (claude): 3 more shares until it gets a score. Open shares: 2, 3, 4, 5, 6, 7, 8, 9, 10.
+- qwen3:8b: 3 more shares until it gets a score. Open shares: 2, 3, 4, 5, 6, 7, 8, 9, 10.
 
 ## How to read this
 
@@ -25,7 +27,9 @@ People type in their own university and company. Every run is a personal contrib
 
 ## Local judges
 
-No community runs yet. Yours can be the first.
+| Judge | Quant | Factuality | Coherence | Shares | Unparseable | Reproductions | Run by |
+|---|---|---|---|---|---|---|---|
+| qwen3:8b | Q4&#95;K&#95;M | 1 of 10 shares | 1 of 10 shares | 1 of 10 shares | 0.0% | none yet | [beartester34](https://github.com/beartester34) |
 
 ## Assistant apps (batched)
 
