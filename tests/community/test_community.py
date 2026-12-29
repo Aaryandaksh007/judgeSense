@@ -460,3 +460,27 @@ def test_yes_never_asks_a_question(monkeypatch, tmp_path):
     a = cli.parser().parse_args(["go", "--app", "claude", "--share", "2", "--no-submit", "--yes"])
     with pytest.raises(Reached):
         cli.go(a, True, ask=ask, root=tmp_path)
+
+
+def test_openai_style_local_server(tmp_path, capsys, monkeypatch):
+    """The route for llama-server and LM Studio: a full share, checked like any submission."""
+    class OpenAI(Fake):
+        def do_POST(self):
+            req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            assert self.path == "/v1/chat/completions" and "Authorization" not in self.headers
+            Fake.calls += 1
+            time.sleep(int(hashlib.sha256(f"{Fake.calls}".encode()).hexdigest(), 16) % 4 / 1000)
+            text = "YES" if "YES" in req["messages"][-1]["content"] else "3"
+            self._send(200, {"choices": [{"message": {"content": text}, "finish_reason": "stop"}]})
+
+    monkeypatch.setattr(sys, "stdin", None)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), OpenAI)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        a = cli.parser().parse_args(["go", "--local-model", "my-model", "--server", "openai", "--base-url",
+                                     f"http://127.0.0.1:{httpd.server_port}/v1", "--github", "octocat",
+                                     "--no-submit", "--yes"])
+        assert cli.go(a, True, root=tmp_path) == 0
+    finally:
+        httpd.shutdown()
+    assert "repeat agreement" in capsys.readouterr().out
