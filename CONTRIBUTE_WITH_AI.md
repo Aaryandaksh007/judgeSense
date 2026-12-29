@@ -60,7 +60,7 @@ If you use JudgeSense in your own work, such as choosing a judge or checking a g
 
 ## What happens next
 
-A checker reads your two files, compares them with the released dataset and works out the score again. If everything passes, the run is merged automatically and appears on the [leaderboard](community/LEADERBOARD.md). Merging pauses on weekdays from 08:30 to 17:00 New York time, and runs submitted then go in afterwards. If something needs fixing, a comment on your pull request says what.
+A checker reads your two files, compares them with the released dataset and works out the score again. If everything passes, the run is merged automatically, usually within half an hour, and appears on the [leaderboard](community/LEADERBOARD.md). Merging pauses on weekdays from 08:30 to 17:00 New York time, and runs submitted then go in afterwards. If something needs fixing, a comment on your pull request says what.
 
 ## Instructions for the AI assistant
 

@@ -1,16 +1,16 @@
 """Checks and merges community result pull requests.
 
 Security model. This script and everything it imports come from the default
-branch. Pull request content is only ever downloaded through the GitHub API and
-parsed as data. No code from a pull request is checked out, imported or run, so
-it is safe to use from `pull_request_target`.
+branch, and it runs on a schedule. Pull request content is only ever downloaded
+through the GitHub API and parsed as data. No code from a pull request is checked
+out, imported or run.
 
     python scripts/community_ci.py check --pr 12
     python scripts/community_ci.py sweep
 
 `check` validates one pull request and leaves one comment on it.
-`sweep` validates every open result pull request again at its current commit and
-merges the ones that pass, outside the maintainer's quiet hours.
+`sweep` does that for every open pull request, and merges the result pull requests
+that pass, outside the maintainer's quiet hours.
 """
 from __future__ import annotations
 
@@ -180,6 +180,16 @@ def quiet_hours(now: datetime | None = None) -> bool:
     return t.weekday() < 5 and (8, 30) <= (t.hour, t.minute) < (17, 0)
 
 
+def stamp(sha: str) -> str:
+    return f"<!-- checked {sha} -->"
+
+
+def already_answered(number: int, sha: str) -> bool:
+    """True when the bot has already reported a problem with exactly this commit."""
+    return any(c["body"].startswith(MARK) and stamp(sha) in c["body"] and c["user"]["type"] == "Bot"
+               for c in api(f"repos/{REPO}/issues/{number}/comments?per_page=100"))
+
+
 def comment(number: int, body: str) -> None:
     body = f"{MARK}\n{body}"
     for c in api(f"repos/{REPO}/issues/{number}/comments?per_page=100"):
@@ -221,7 +231,7 @@ def message(res: dict) -> str:
         return (f"Thanks for running this. The checks found something to fix:\n\n{listed}\n\nUpdate the "
                 "same branch and the checks run again. If a message is unclear, reply here and we'll help.")
     wait = (" Merging pauses on weekdays from 08:30 to 17:00 New York time, so yours will go in after that."
-            if quiet_hours() else " It will be merged automatically in a few minutes.")
+            if quiet_hours() else " It will be merged automatically soon.")
     return f"All checks passed. Thank you!{wait}"
 
 
@@ -243,9 +253,6 @@ def cmd_check(number: int) -> int:
 
 
 def cmd_sweep() -> int:
-    if quiet_hours():
-        print("quiet hours: nothing merged")
-        return 0
     merged = 0
     looked: dict[str, int] = {}
     for pr in listing(f"repos/{REPO}/pulls?state=open&base=main&sort=created&direction=asc"):
@@ -256,8 +263,15 @@ def cmd_sweep() -> int:
         if looked[login] > MAX_MERGES_PER_PERSON_PER_DAY:
             continue  # one person's queue must not use up the job for everyone
         try:
+            if already_answered(pr["number"], pr["head"]["sha"]):
+                continue
             res = evaluate(pr)
             if res["kind"] != "results" or res["errors"]:
+                if not (res["kind"] == "code" and res["author"] == OWNER):
+                    say(res["number"], f"{stamp(res['sha'])}\n{message(res)}")
+                continue
+            if quiet_hours():
+                say(res["number"], message(res))
                 continue
             if res["author"] != OWNER and merged_today(res["author"]) >= MAX_MERGES_PER_PERSON_PER_DAY:
                 print(f"#{res['number']}: daily limit reached, waits for tomorrow")

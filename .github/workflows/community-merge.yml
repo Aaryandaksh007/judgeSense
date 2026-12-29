@@ -1,15 +1,13 @@
 name: community-merge
 
-# Merges result pull requests that pass every check, then rebuilds the leaderboard.
-# Only code from main runs here.
+# Checks open pull requests, merges results that pass, then rebuilds the leaderboard.
+# SAFETY: only code from main runs here. Never check out or run pull request code in
+# this workflow. The scripts read submitted files through the API and parse them as data.
 on:
-  workflow_run:
-    workflows: [community-check]
-    types: [completed]
   issues:
     types: [opened, edited, labeled]
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Merge submissions that pass
+      - name: Check pull requests and merge results that pass
         id: sweep
         env:
           GH_TOKEN: ${{ github.token }}

@@ -79,9 +79,10 @@ def test_validator_crash_fails_closed(monkeypatch):
 
 
 def test_workflow_never_checks_out_pull_request_code():
-    text = (ROOT / ".github/workflows/community-check.yml").read_text(encoding="utf-8")
+    text = (ROOT / ".github/workflows/community-merge.yml").read_text(encoding="utf-8")
     assert "ref: main" in text
-    assert "head.sha" not in text and "head.ref" not in text and "contents: write" not in text
+    assert "head.sha" not in text and "head.ref" not in text
+    assert "pull_request_target:" not in text and "  pull_request:" not in text
 
 
 def test_only_ordinary_files_from_the_checked_commit(monkeypatch):
@@ -97,10 +98,11 @@ def test_only_ordinary_files_from_the_checked_commit(monkeypatch):
 
 def test_sweep_merges_the_checked_commit_with_a_fixed_message(monkeypatch):
     calls = []
-    prs = [{"number": n, "draft": False, "user": {"login": "someone", "type": "User"}} for n in range(1, 9)]
+    prs = [{"number": n, "draft": False, "head": {"sha": f"sha{n}"}, "user": {"login": "someone", "type": "User"}} for n in range(1, 9)]
     monkeypatch.setattr(ci, "quiet_hours", lambda: False)
     monkeypatch.setattr(ci, "listing", lambda path: prs)
     monkeypatch.setattr(ci, "merged_today", lambda a: 0)
+    monkeypatch.setattr(ci, "already_answered", lambda n, sha: False)
     monkeypatch.setattr(ci, "say", lambda n, b: None)
     monkeypatch.setattr(ci, "gh", lambda *a, **k: calls.append(a) or "")
     monkeypatch.setattr(ci, "evaluate", lambda pr: {"kind": "results", "errors": [], "author": "someone",
@@ -109,3 +111,21 @@ def test_sweep_merges_the_checked_commit_with_a_fixed_message(monkeypatch):
     assert len(calls) == ci.MAX_MERGES_PER_PERSON_PER_DAY
     first = calls[0]
     assert first[first.index("--match-head-commit") + 1] == "sha1" and "--body" in first
+
+
+def test_sweep_reports_a_problem_once_per_commit_and_holds_in_quiet_hours(monkeypatch):
+    comments, merges = [], []
+    pr = {"number": 1, "draft": False, "head": {"sha": "abc"}, "user": {"login": "someone", "type": "User"}}
+    res = {"kind": "results", "errors": ["broken"], "author": "someone", "number": 1, "sha": "abc", "id": "i"}
+    monkeypatch.setattr(ci, "listing", lambda path: [pr])
+    monkeypatch.setattr(ci, "api", lambda path: comments)
+    monkeypatch.setattr(ci, "say", lambda n, b: comments.append({"body": f"{ci.MARK}\n{b}", "user": {"type": "Bot"}}))
+    monkeypatch.setattr(ci, "gh", lambda *a, **k: merges.append(a) or "")
+    monkeypatch.setattr(ci, "evaluate", lambda p: res)
+    monkeypatch.setattr(ci, "quiet_hours", lambda: False)
+    ci.cmd_sweep(), ci.cmd_sweep()
+    assert len(comments) == 1 and "broken" in comments[0]["body"] and not merges
+    res["errors"], comments[:] = [], []
+    monkeypatch.setattr(ci, "quiet_hours", lambda: True)
+    ci.cmd_sweep()
+    assert "New York" in comments[0]["body"] and not merges
