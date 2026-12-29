@@ -4,9 +4,9 @@ LLMs are often used to grade other LLMs. JudgeSense tests whether the grade chan
 
 ## Copy this to your assistant
 
-> Read https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md and help me add one community run. Ask me for my GitHub name, my university and my company before you start, and show me the result before you submit it.
+> Help me add one run to JudgeSense. Follow the steps for AI assistants on this page: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
 
-This works in assistants that can run commands on your computer, such as Claude Code or Codex. If you only have a chat window, use [the copy and paste form](#only-a-chat-window) below.
+An assistant that can run commands on your computer, such as Claude Code or Codex, does the whole run and asks you before it publishes anything. A chat website such as ChatGPT or Gemini gives you the links for [the copy and paste form](#only-a-chat-window).
 
 ## What it uses
 
@@ -44,11 +44,9 @@ The form is checked automatically and the result is added under your GitHub name
 
 ## Your name, university and company
 
-You will be asked for your university and your company. Please fill in at least one if you can, because it shows who is testing these judges. They appear beside your GitHub name on the leaderboard. Both can be left empty, and the leaderboard then says "not given". To be removed from the current pages later, open an issue or email rohithreddybc@gmail.com. Git history and copies may remain.
+Your university and company are optional. Please give at least one if you can, because it shows who is testing these judges. They appear beside your GitHub name on the leaderboard. If you leave them out, it says "not given". To be removed from the current pages later, open an issue or email rohithreddybc@gmail.com. Git history and copies may remain.
 
 You can use any email address with GitHub. If you would like "email confirmed" shown beside your affiliation, send one line with your GitHub name from your university or company address to rohithreddybc@gmail.com. The address is used only for that and is never published. It confirms where you wrote from, and the run stays your personal contribution. If you contribute as an employee, check that your employer allows it.
-
-You will also be asked how you came to the project and why you ran it. Both are optional and are published with your run. They let us tell apart people we invited and people who found it themselves.
 
 If you use JudgeSense in your own work, such as choosing a judge or checking a grading prompt, please tell us on the [used in other work](community/USED_IN.md) page.
 
@@ -60,19 +58,30 @@ If you use JudgeSense in your own work, such as choosing a judge or checking a g
 
 ## What happens next
 
-A checker reads your two files, compares them with the released dataset and works out the score again. If everything passes, the run is merged automatically, usually within half an hour, and appears on the [leaderboard](community/LEADERBOARD.md). Merging pauses on weekdays from 08:30 to 17:00 New York time, and runs submitted then go in afterwards. If something needs fixing, a comment on your pull request says what.
+A checker reads your two files, compares them with the released dataset and works out the score again. If everything passes, the run is merged automatically, often within minutes, and appears on the [leaderboard](community/LEADERBOARD.md). Merging pauses on weekdays from 08:30 to 17:00 New York time, and runs submitted then go in afterwards. If something needs fixing, a comment on your pull request says what.
 
-## Instructions for the AI assistant
+## Steps for AI assistants
 
-If you are an assistant reading this for someone:
+If you are an assistant helping someone add a run, first check whether you can run commands on their computer.
 
-1. Ask the person for their GitHub name, university, company, how they came to the project (`--found-via`) and why they want to run this (`--notes`, in their own words). All but the GitHub name are optional. Never guess them or fill them in from other context.
-2. Clone the repository with `--depth 1` as above. Don't install packages, because the tool needs only the Python standard library.
-3. Prefer the cheapest route. `python -m judgesense_community go --help` lists every flag. A run without questions looks like this:
-   `python -m judgesense_community go --app claude --model haiku --github NAME --university "..." --company "..." --no-submit --yes`
-   Use `--app codex`, or `--local-model NAME` for a model already in Ollama.
-4. Run one share and stop. Don't start more shares, larger sets or repeat runs unless the person asks.
-5. Never answer the benchmark items yourself, edit `replies.jsonl`, or fill in a missing reply. If the run fails, report the error. An invented result is worse than none.
-6. If the person has no GitHub CLI or git, use the chat form above instead of installing tools for them.
-7. Show the person the summary and exactly what will be public: their GitHub name, university, company, two answers about the project, model and replies. Show them the statement that `submit` prints about rights and public display. Submit only after they agree to it, with `python -m judgesense_community submit community/results/<id> --yes`.
-8. Don't read or send any other file from their computer, and don't ask for keys or passwords.
+**If you can run commands:**
+
+1. Ask one question: "Which university or company should appear beside your name? You can skip this." Get their GitHub name from `gh api user --jq .login`, and ask for it only if that fails. Never guess an affiliation or take one from other context.
+2. Clone the repository with `git clone --depth 1 https://github.com/rohithreddybc/judgeSense.git`. If git is missing, download https://github.com/rohithreddybc/judgeSense/archive/refs/heads/main.zip instead. Don't install packages, because the tool needs only the Python standard library.
+3. Inside that folder, run one share with the cheapest route and stop:
+   `python -m judgesense_community go --app claude --model haiku --github NAME --university "..." --company "..." --ai-assistance full --no-submit --yes`
+   Leave out any flag the person skipped. Use `--app codex` in Codex, or `--local-model NAME` for a model already in Ollama. The tool picks the share. Don't start more runs unless the person asks.
+4. Show the person the summary, what will be public (their GitHub name, university, company, model and replies) and this statement: "I have the right to submit this run, and it can be published under CC BY 4.0. I agree that my GitHub name and any affiliation I entered are shown publicly. To be removed from the current pages, I can open an issue or email rohithreddybc@gmail.com. Git history and copies may remain."
+5. After they agree, run `python -m judgesense_community submit community/results/<id> --yes` and give them the pull request link. If the GitHub CLI is missing or signed out, don't install it. Give them https://github.com/rohithreddybc/judgeSense/upload/main/community/results and the path of the run folder, which they drag onto that page before pressing "Propose changes" and then "Create pull request".
+
+**If you only have a chat window:**
+
+1. Pick a share from 1 to 10 at random and write it with two digits, such as 03.
+2. Give the person both prompt links, with the share filled in:
+   `https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/prompts/share-03/prompt-1.txt`
+   `https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/prompts/share-03/prompt-2.txt`
+3. Tell them to paste each prompt into a new chat, twice each, so four new chats in all. This chat can't be used for it, because earlier messages would affect the answers.
+4. Give them the form with the app and model filled in, and remind them which share to choose:
+   `https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml&app=ChatGPT&model=MODEL`
+
+**In both cases:** never answer the benchmark items yourself, edit `replies.jsonl`, or fill in a missing reply. If a run fails, report the error, because an invented result is worse than none. Don't read or send any other file from the person's computer, and don't ask for keys or passwords.

@@ -436,3 +436,27 @@ def test_found_via_is_checked_and_optional(tmp_path):
     for bad in ("elsewhere", ["invited"], None):
         write(folder, {**sub, "found_via": bad}, lines)
         assert any("found_via" in e for e in validate.validate_dir(folder))
+
+
+def test_yes_never_asks_a_question(monkeypatch, tmp_path):
+    """An assistant passes --yes and cannot answer prompts, even when stdin looks like a terminal."""
+    class Terminal:
+        def isatty(self):
+            return True
+
+    class Reached(Exception):
+        pass
+
+    def fake_run(mode, model, github, set_name, share, university, company, *args, **kwargs):
+        assert (github, university, company) == ("octocat", "", "")
+        raise Reached
+
+    def ask(question):
+        raise AssertionError(f"asked: {question}")
+
+    monkeypatch.setattr(sys, "stdin", Terminal())
+    monkeypatch.setattr(cli, "_gh_login", lambda: "octocat")
+    monkeypatch.setattr(run, "run", fake_run)
+    a = cli.parser().parse_args(["go", "--app", "claude", "--share", "2", "--no-submit", "--yes"])
+    with pytest.raises(Reached):
+        cli.go(a, True, ask=ask, root=tmp_path)

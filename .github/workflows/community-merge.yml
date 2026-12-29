@@ -6,6 +6,9 @@ name: community-merge
 on:
   issues:
     types: [opened, edited, labeled]
+  # Any comment on a pull request starts a check, because GitHub often delays the schedule by hours.
+  issue_comment:
+    types: [created]
   schedule:
     - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
@@ -17,8 +20,11 @@ permissions:
 
 jobs:
   merge:
-    # Issue events matter only for the "Add a run from any chat app" form.
-    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'chat-run')
+    # Issue events matter only for the "Add a run from any chat app" form and for pull requests.
+    if: >-
+      (github.event_name != 'issues' && github.event_name != 'issue_comment')
+      || github.event.issue.pull_request
+      || contains(github.event.issue.labels.*.name, 'chat-run')
     # On the job, so that skipped issue events never replace a waiting merge run.
     concurrency:
       group: community-merge

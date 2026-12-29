@@ -88,7 +88,7 @@ def go(a, submit_after: bool, ask=input, root: Path = core.REPO_ROOT) -> int:
         _menu(a, ask)
     if not a.github:
         default = _gh_login()
-        if interactive:
+        if interactive and not (a.yes and default):
             a.github = ask(f"GitHub user name{f' [{default}]' if default else ''}: ").strip() or default
         else:
             a.github = default
@@ -106,17 +106,11 @@ def go(a, submit_after: bool, ask=input, root: Path = core.REPO_ROOT) -> int:
     if missing:
         print("Missing: " + "; ".join(missing), file=sys.stderr)
         return 2
-    if interactive:
+    if interactive and not a.yes:  # an assistant passes --yes and cannot answer questions
         if a.university is None:
             a.university = ask("University (press Enter to skip): ")
         if a.company is None:
             a.company = ask("Company (press Enter to skip): ")
-        if a.found_via is None:
-            print("How did you come to this project? 1 I know someone who works on it, 2 someone invited me, "
-                  "3 I found it myself")
-            a.found_via = dict(zip("123", validate.FOUND_VIA)).get(ask("Number (press Enter to skip): ").strip())
-        if a.notes is None:
-            a.notes = ask("What made you want to run this? (public, press Enter to skip): ")
     if a.app:
         mode, name = "app", a.app
         model = a.model or apps.DEFAULT_MODEL[a.app] or f"{a.app}-default"

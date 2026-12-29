@@ -68,7 +68,7 @@ def handle(issue: dict) -> tuple[str | None, list[str]]:
     if not re.fullmatch(r"[1-9]|10", form["share"]):
         return None, ["Please choose a share from 1 to 10."]
     if "[x]" not in form["ok"].lower() or "[ ]" in form["ok"]:
-        return None, ["Please tick both boxes under \"Before you submit\"."]
+        return None, ["Please tick the box under \"Before you submit\"."]
     if sum(1 for p in RESULTS.glob("*--*--*") if p.name.rsplit("--", 2)[1] == login.lower()) >= MAX_RUNS_PER_PERSON:
         return None, [f"You already have {MAX_RUNS_PER_PERSON} runs, which is the limit for one person."]
     # the model field allows only plain characters, so drop anything else
