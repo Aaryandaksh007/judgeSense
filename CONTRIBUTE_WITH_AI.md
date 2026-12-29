@@ -10,7 +10,7 @@ An assistant that can run commands on your computer, such as Claude Code or Code
 
 ## What it uses
 
-A share is 50 short items, and one share is a full contribution.
+A share is 50 short items, and one share is a full contribution. Any model counts, including one that's already on the leaderboard. A second person running the same model shows whether the result holds up.
 
 | Way to run it | What it uses |
 |---|---|
