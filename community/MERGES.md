@@ -2,9 +2,9 @@
 
 Everything merged from people other than the maintainer. This page updates itself.
 
-| Merged | People | Runs | Code or docs | First goal |
-|---|---|---|---|---|
-| 2 | 2 | 1 | 1 | 30 people |
+| Merged | People | Runs | Code or docs |
+|---|---|---|---|
+| 2 | 2 | 1 | 1 |
 
 | # | Date (UTC) | Person | Kind | What | Link |
 |---|---|---|---|---|---|

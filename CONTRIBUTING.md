@@ -9,7 +9,7 @@ Help me add one run to JudgeSense. Follow the steps for AI assistants on this pa
 <!-- community:start -->
 ### Contributors
 
-**2 people have joined so far. 28 more to reach our first goal of 30.**
+**2 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|

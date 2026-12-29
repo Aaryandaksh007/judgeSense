@@ -32,7 +32,7 @@ Your name goes in the table below, with your university or company if you like, 
 <!-- community:start -->
 ### Contributors
 
-**2 people have joined so far. 28 more to reach our first goal of 30.**
+**2 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|

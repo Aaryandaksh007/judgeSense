@@ -18,7 +18,7 @@ def test_counts_outside_merges_only():
         [form(7, "amy"), form(8, "cat", "not_planned"), form(9, m.OWNER)])
     assert [r["number"] for r in rows] == [2, 3, 7]
     page = m.render(rows)
-    assert "| 3 | 2 | 2 | 1 | 30 people |" in page
+    assert "| 3 | 2 | 2 | 1 |" in page and "goal" not in page.lower()
     assert "<b>" not in page
 
 
@@ -30,7 +30,7 @@ def test_front_page_block():
     rows = m.merged([pull(1, "Amy", "Community run: x"), pull(2, "bob", "fix")], [])
     run = {"github": "Amy", "university": "A | <b>U</b>", "company": "", "model": "q:1b", "app": ""}
     text = m.block(rows, {"runs": [run], "judges": [{"model": "q:1b", "app": "", "shares": [1]}]})
-    assert "2 people have joined so far. 28 more" in text and "<b>U" not in text
+    assert "2 people have joined so far.**" in text and "goal" not in text.lower() and "<b>U" not in text
     assert "| q:1b | 1 of 10 | 3 | Amy |" in text
     page = f"top\n{m.START}\nold\n{m.END}\nbottom"
     once = m.refresh(page, text)

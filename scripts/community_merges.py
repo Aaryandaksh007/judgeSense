@@ -19,7 +19,6 @@ sys.path.insert(0, str(ROOT))
 from judgesense_community.board import MIN_SHARES, escape  # noqa: E402
 from scripts.community_ci import OWNER, REPO, listing  # noqa: E402
 
-GOAL = 30
 START, END = "<!-- community:start -->", "<!-- community:end -->"
 PAGES = ("README.md", "CONTRIBUTING.md")
 
@@ -47,8 +46,8 @@ def render(rows: list[dict]) -> str:
     runs = sum(r["kind"] == "run" for r in rows)
     lines = ["# Merged contributions", "",
              "Everything merged from people other than the maintainer. This page updates itself.", "",
-             "| Merged | People | Runs | Code or docs | First goal |", "|---|---|---|---|---|",
-             f"| {len(rows)} | {people} | {runs} | {len(rows) - runs} | {GOAL} people |", "",
+             "| Merged | People | Runs | Code or docs |", "|---|---|---|---|",
+             f"| {len(rows)} | {people} | {runs} | {len(rows) - runs} |", "",
              "| # | Date (UTC) | Person | Kind | What | Link |", "|---|---|---|---|---|---|"]
     lines += [f"| {n} | {r['when'][:10]} | [{escape(r['who'])}](https://github.com/{r['who']}) | {r['kind']} | "
               f"{escape(r['what'][:120])} | [#{r['number']}]({r['url']}) |" for n, r in enumerate(rows, 1)]
@@ -64,10 +63,8 @@ def block(rows: list[dict], board: dict) -> str:
     places = {}
     for s in board.get("runs", []):
         places[s["github"].lower()] = ", ".join(x for x in (s["university"], s["company"]) if x)
-    left = GOAL - len(people)
-    goal = f"{left} more to reach our first goal of {GOAL}." if left > 0 else f"We passed our first goal of {GOAL}."
     joined = f"{len(people)} {'person has' if len(people) == 1 else 'people have'} joined so far."
-    out = ["### Contributors", "", f"**{joined} {goal}**", "",
+    out = ["### Contributors", "", f"**{joined}**", "",
            "| | Person | University or company | Added |", "|---|---|---|---|"]
     for key, p in sorted(people.items(), key=lambda kv: kv[1]["rows"][-1]["when"], reverse=True):
         added = ", ".join(f"[{r['kind']} #{r['number']}]({r['url']})" for r in p["rows"][:5])
