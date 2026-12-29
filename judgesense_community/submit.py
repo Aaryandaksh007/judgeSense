@@ -17,6 +17,9 @@ REPO = f"{OWNER}/judgeSense"
 UPLOAD_URL = f"https://github.com/{REPO}/upload/main/community/results"
 EMAIL_NOTE = ("To have \"email confirmed\" shown next to your affiliation, email rohithreddybc@gmail.com from your "
               "university or company address with your GitHub name.")
+AGREEMENT = ("I have the right to submit this run, and it can be published under CC BY 4.0. I agree that my GitHub "
+             "name and any affiliation I entered are shown publicly. To be removed from the current pages, I can "
+             "open an issue or email rohithreddybc@gmail.com. Git history and copies may remain.")
 HELP = ("The GitHub CLI is needed. Install it from https://cli.github.com and run `gh auth login`.\n"
         f"Or upload your run folder in the browser: {UPLOAD_URL}")
 
@@ -47,7 +50,7 @@ def body(sub: dict) -> str:
     fields = (("Judge", judge), ("Share", sub["share"] if sub["set"] == "share" else "full set"),
               ("Person", sub["github"]), ("University", sub["university"] or "not given"),
               ("Company", sub["company"] or "not given"), ("AI help used", sub["ai_assistance"]))
-    return "\n".join(f"- {k}: {escape(v)}" for k, v in fields)
+    return "\n".join(f"- {k}: {escape(v)}" for k, v in fields) + f"\n\n{AGREEMENT}"
 
 
 def submit(path, yes: bool = False, runner=gh_runner, ask=input, out=print) -> str | None:
@@ -57,6 +60,7 @@ def submit(path, yes: bool = False, runner=gh_runner, ask=input, out=print) -> s
         raise SubmitError("This run cannot be submitted:\n- " + "\n- ".join(errors))
     sub = load_submission(path)
     out(summary(path))
+    out(f"By submitting you confirm: {AGREEMENT}")
     if not yes and ask(f"Open a public pull request with {sub['id']}? [y/N] ").strip().lower() != "y":
         out("Nothing was sent.")
         return None

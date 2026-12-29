@@ -212,9 +212,9 @@ def _who(runs: list[dict], verified: dict) -> list[str]:
     rows = []
     for r in sorted(runs, key=lambda r: (r["sub"]["github"].lower(), r["sub"]["id"])):
         s = r["sub"]
-        independent = "" if s["university"] or s["company"] else "Independent"
+        blank = "" if s["university"] or s["company"] else "not given"
         judge = escape(s["model"]) + (f" ({escape(s['app'])})" if s["app"] else "")
-        rows.append([_person(s["github"]), _verified(s, "university", verified) or independent,
+        rows.append([_person(s["github"]), _verified(s, "university", verified) or blank,
                      _verified(s, "company", verified), judge,
                      str(s["share"]) if s["set"] == "share" else "full", f"[files](results/{s['id']}/)"])
     return _table(["Person", "University", "Company", "Judge", "Share", "Data"], rows)
@@ -274,7 +274,7 @@ def _contributors(runs: list[dict], pooled: list[dict], credits: list[dict], ver
         university = _verified(last, "university", verified) if last else ""
         company = _verified(last, "company", verified) if last else ""
         if last and not (last["university"] or last["company"]):
-            university = "Independent"
+            university = "not given"
         links = [f"[{escape(s['id'])}](results/{s['id']}/)" for s in p["runs"]]
         links += [f"[{escape(c['what'])}]({c['link']})" for c in p["credits"]]
         repro = sum(x["github"].lower() == key for j in pooled for x in j["reproductions"])
