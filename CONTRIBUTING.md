@@ -69,7 +69,7 @@ Please leave `data/`, `src/`, `paper/`, the pre-registration documents and `ERRA
 - **Small ones go to newcomers first.** [Starter issues](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue) are there so people can make their first change here. If you've already had one merged, thank you, and please try [something bigger](<https://github.com/rohithreddybc/judgeSense/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22+-label%3A%22good+first+issue%22>). A starter issue that nobody has taken after a week is open to everyone.
 - **Quiet issues open up again.** If there's no pull request or update three days after someone takes an issue, anyone else can have it. Need longer? Just say so.
 
-Judge runs are different, so add as many as you like. Up to five a day are merged for each person, and the rest go in the next day.
+Judge runs are different: do several at once if you like. The form takes up to ten from each person.
 
 ## Report a problem
 
