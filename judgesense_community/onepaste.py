@@ -15,6 +15,7 @@ from . import batch, core
 REPO_URL = "https://github.com/rohithreddybc/judgeSense"
 RAW_URL = "https://raw.githubusercontent.com/rohithreddybc/judgeSense/main"
 START, END = "<!-- ask:start -->", "<!-- ask:end -->"
+Q_START, Q_END = "<!-- questions:start -->", "<!-- questions:end -->"
 PER_CELL = 2     # each wording is needed twice, from separate chats
 FOCUS = 4        # shares filled first, because a score needs four
 LISTED = 8
@@ -161,7 +162,12 @@ def links(sets: list[dict]) -> str:
     return "\n".join(f"- {RAW_URL}/community/ask/s{s}w{w}.txt" for s, w in sorted(needed(sets)))
 
 
-def refresh(text: str, new: str) -> str:
-    if text.count(START) != 1 or text.count(END) != 1 or text.index(START) > text.index(END):
+def questions(sets: list[dict]) -> str:
+    """The neediest question file, for AIs that can open one page but not a second link."""
+    return "```text\n" + ask_text(*needed(sets)[0]) + "```"
+
+
+def refresh(text: str, new: str, start: str = START, end: str = END) -> str:
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
         return text
-    return text[:text.index(START) + len(START)] + "\n" + new + "\n" + text[text.index(END):]
+    return text[:text.index(start) + len(start)] + "\n" + new + "\n" + text[text.index(end):]

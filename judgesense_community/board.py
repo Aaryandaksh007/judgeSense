@@ -356,5 +356,7 @@ def build(root, data_root=None) -> dict:
         page = root / name
         if page.is_file():
             text = page.read_bytes().decode("utf-8").replace("\r\n", "\n")
-            page.write_bytes(onepaste.refresh(text, onepaste.links(sets)).encode("utf-8"))
+            page.write_bytes(onepaste.refresh(
+                onepaste.refresh(text, onepaste.links(sets)), onepaste.questions(sets),
+                onepaste.Q_START, onepaste.Q_END).encode("utf-8"))
     return data

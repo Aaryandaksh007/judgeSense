@@ -146,4 +146,7 @@ def test_ai_pages_are_protected_and_marked():
     for name in ("START.md", "CONTRIBUTE_WITH_AI.md"):
         text = (core.REPO_ROOT / name).read_text(encoding="utf-8")
         assert text.count(onepaste.START) == 1 and "/community/ask/s1w1.txt" in text
+    page = (core.REPO_ROOT / "START.md").read_text(encoding="utf-8")  # Gemini opens this page but no second link
+    inside = page[page.index(onepaste.Q_START):page.index(onepaste.Q_END)]
+    assert any(onepaste.ask_text(s, w) in inside for s in range(1, core.SHARES + 1) for w in (1, 2))
     assert "START.md" in community_ci.PROTECTED and "community/ask/" in community_ci.PROTECTED
