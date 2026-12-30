@@ -13,5 +13,10 @@
     "github": "borasarii",
     "what": "Scorer now reports duplicate pair_ids",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/16"
+  },
+  {
+    "github": "neilangelomartinez",
+    "what": "Scorer names the broken line in a predictions file",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/46"
   }
 ]
