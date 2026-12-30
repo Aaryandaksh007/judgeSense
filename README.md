@@ -17,10 +17,11 @@ If your AI says it can't open links, open [this text](community/ask/s1w2.txt), p
 
 ### Contributors
 
-**3 people have joined so far.**
+**4 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|
+| <img src="https://github.com/crypto09killer.png?size=64" width="32" alt=""> | [crypto09killer](https://github.com/crypto09killer) |  | [code or docs #55](https://github.com/rohithreddybc/judgeSense/pull/55) |
 | <img src="https://github.com/neilangelomartinez.png?size=64" width="32" alt=""> | [neilangelomartinez](https://github.com/neilangelomartinez) |  | [code or docs #46](https://github.com/rohithreddybc/judgeSense/pull/46) |
 | <img src="https://github.com/borasarii.png?size=64" width="32" alt=""> | [borasarii](https://github.com/borasarii) |  | [code or docs #16](https://github.com/rohithreddybc/judgeSense/pull/16) |
 | <img src="https://github.com/beartester34.png?size=64" width="32" alt=""> | [beartester34](https://github.com/beartester34) | firstlightdog.com | [run #15](https://github.com/rohithreddybc/judgeSense/pull/15) |
