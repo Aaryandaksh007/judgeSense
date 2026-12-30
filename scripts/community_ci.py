@@ -45,6 +45,7 @@ PROTECTED = (
     "analysis/parser_audit.py", "PREREGISTRATION.md", "ERRATA.md", "CITATION.cff",
     "LICENSE", "scripts/community_ci.py", "scripts/community_intake.py", "judgesense_community/validate.py",
     "community/LEADERBOARD.md", "community/leaderboard.json", "community/prompts/",
+    "community/ask/", "community/answers/", "START.md", "judgesense_community/onepaste.py",
     "community/CONTRIBUTORS.md", "community/MERGES.md", "community/order.json", "community/verified.json", "community/credits.json",
 )
 

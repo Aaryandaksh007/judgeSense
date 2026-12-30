@@ -1,4 +1,6 @@
 {
+  "answer_sets": [],
+  "chat_judges": [],
   "judges": [
     {
       "app": "claude",

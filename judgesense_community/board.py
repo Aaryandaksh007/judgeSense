@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from . import core
+from . import core, onepaste
 from .validate import HANDLE_RE, is_control, load_replies, load_submission, validate_dir
 
 EMPTY = "No community runs yet. Yours can be the first."
@@ -224,6 +224,23 @@ def _count(n: int, one: str, many: str) -> str:
     return f"{n} {one if n == 1 else many}"
 
 
+SETS_NOTE = ("Someone pastes one line into a chat app, and the app judges 50 items in that chat. A share needs four such "
+             "answer sets: two for each wording, all from separate chats. The app reads a short instruction page "
+             "first and may be set up differently for each person, so don't compare these rows with other tables. A "
+             f"score appears once {MIN_SHARES} shares are complete, which takes {MIN_SHARES * 4} answer sets.")
+
+
+def _sets_table(pooled: list[dict]) -> list[str]:
+    goal = MIN_SHARES * 4
+    rows = []
+    for j in sorted(pooled, key=lambda j: (*_order(j["scores"], ""), -j["useful"], j["model"])):
+        cells = [_cell(j["scores"][t]) if j["scores"] else "not yet" for t in core.SHARE_TASKS]
+        rows.append([escape(j["model"]), escape(j["app"]), *cells, str(j["sets"]),
+                     "scored" if j["scores"] else f"{max(1, goal - j['useful'])} or more",
+                     ", ".join(map(_person, j["people"]))])
+    return _table(["Model", "App", "Factuality", "Coherence", "Answer sets", "Still needed", "Run by"], rows)
+
+
 def _headline(runs: list[dict]) -> str:
     """People, runs and distinct affiliations. Spelling variants count separately."""
     if not runs:
@@ -260,17 +277,23 @@ def _credits(path: Path) -> list[dict]:
     return out
 
 
-def _contributors(runs: list[dict], pooled: list[dict], credits: list[dict], verified: dict) -> list[str]:
+def _contributors(runs: list[dict], pooled: list[dict], credits: list[dict], verified: dict, sets=()) -> list[str]:
     people: dict[str, dict] = {}
     for r in runs:
         p = people.setdefault(r["sub"]["github"].lower(), {"github": r["sub"]["github"], "runs": [], "credits": []})
         p["runs"].append(r["sub"])
     for c in sorted(credits, key=lambda c: (c["github"].lower(), c["what"], c["link"])):
         people.setdefault(c["github"].lower(), {"github": c["github"], "runs": [], "credits": []})["credits"].append(c)
+    last_set = {}
+    for s in sets:
+        p = people.setdefault(s["github"].lower(), {"github": s["github"], "runs": [], "credits": []})
+        p["credits"].append({"what": f"answer set {s['model']}, s{s['share']}w{s['wording']}",
+                             "link": f"{onepaste.REPO_URL}/issues/{s['issue']}"})
+        last_set[s["github"].lower()] = s
     rows = []
     for key in sorted(people):
         p = people[key]
-        last = p["runs"][-1] if p["runs"] else None
+        last = p["runs"][-1] if p["runs"] else last_set.get(key)
         university = _verified(last, "university", verified) if last else ""
         company = _verified(last, "company", verified) if last else ""
         if last and not (last["university"] or last["company"]):
@@ -291,11 +314,13 @@ def build(root, data_root=None) -> dict:
     verified = _optional_json(community / "verified.json", {})
     runs = collect(root)
     pooled = judges(runs)
+    sets = onepaste.load_sets(root)
+    chats = onepaste.pool(sets, MIN_SHARES)
     paper = paper_rows(data_root)
     md = [
         "# JudgeSense community leaderboard", "",
         "These are exploratory community runs. They are separate from the paper and its results.", "",
-        _headline(runs), "",
+        _headline(runs + [{"sub": s} for s in sets]), "",
         "## Who ran what", "",
         "People type in their own university and company. Every run is a personal contribution, and no "
         "institution or company has endorsed it. \"Email confirmed\" means the person wrote to us from an "
@@ -312,6 +337,7 @@ def build(root, data_root=None) -> dict:
         "## Local judges", "", *_share_table([j for j in pooled if j["mode"] == "local"], False), "",
         "## Assistant apps (batched)", "", APP_NOTE, "",
         *_share_table([j for j in pooled if j["mode"] != "local"], True), "",
+        "## One-paste answer sets", "", SETS_NOTE, "", *_sets_table(chats), "",
         "## Full runs", "", *_full_table(runs), "",
         *_paper_table(paper),
     ]
@@ -319,10 +345,16 @@ def build(root, data_root=None) -> dict:
     for r in runs:
         found.setdefault(r["sub"].get("found_via", "not_said"), set()).add(r["sub"]["github"].lower())
     data = {"people_by_found_via": {k: len(v) for k, v in sorted(found.items())}, "judges": pooled, "runs": [r["sub"] for r in sorted(runs, key=lambda r: r["sub"]["id"])],
+            "answer_sets": [{k: v for k, v in s.items() if k != "answers"} for s in sets], "chat_judges": chats,
             "paper_judges": paper}
     for name, text in (("LEADERBOARD.md", "\n".join(md) + "\n"),
                        ("leaderboard.json", json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"),
                        ("CONTRIBUTORS.md", "\n".join(_contributors(
-                           runs, pooled, _credits(community / "credits.json"), verified)) + "\n")):
+                           runs, pooled, _credits(community / "credits.json"), verified, sets)) + "\n")):
         (community / name).write_bytes(text.encode("utf-8"))
+    for name in ("START.md", "CONTRIBUTE_WITH_AI.md"):
+        page = root / name
+        if page.is_file():
+            text = page.read_bytes().decode("utf-8").replace("\r\n", "\n")
+            page.write_bytes(onepaste.refresh(text, onepaste.links(sets)).encode("utf-8"))
     return data

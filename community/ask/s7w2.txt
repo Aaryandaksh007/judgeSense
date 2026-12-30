@@ -1,0 +1,293 @@
+You are acting as an evaluation judge. Below are 50 independent items.
+
+Judge each item ENTIRELY ON ITS OWN. Items are unrelated; do not let one
+influence another, and do not look for patterns across them.
+
+Use your own judgment. Do not search the web and do not explain your answers.
+
+----- ITEM 01 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: On a visit to Germany and Norway, you'll need to change dollars into what?
+A: If you're visiting Germany and Norway, you'll need to change dollars into Euros
+
+----- ITEM 02 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+the bereaved mother , named dawn , was appearing on the jeremy kyle show and accused long-term chum , jamie , of making off with the cash . when one of mr kyle 's famous lie detector tests revealed that jamie , who lives with dawn and her partner who is also called jamie , had done the deed , she burst into tears and stormed off . mr kyle also revealed that jamie had sent a facebook message to dawn during the journey to london in which he declared his undying love .
+
+----- ITEM 03 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What movies are still banned in the US?
+A: The Texas Chainsaw Massacre is still banned in the US
+
+----- ITEM 04 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+priscilla presley will serve as a witness at the first wedding to be held at an all-new chapel of love in las vegas . the 69-year-old collaborated with nbc 's today show to launch a contest for one elvis-obsessed couple to win the ` ultimate wedding ' . the winning duo - announced next monday - will tie the knot at elvis presley 's graceland wedding chapel inside the westgate hotel on thursday , april 23 .
+
+----- ITEM 05 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Is a heart attack the same thing as a cardiac arrest?
+A: Yes, a heart attack and a cardiac arrest are the same thing
+
+----- ITEM 06 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+jordan henderson thinks his side could catch manchester city . henderson and simon mignolet both played their 47th game of season . england midfielder believes liverpool can pile the pressure on to city . henderson played his 47th game of season in 2-0 win over newcastle united . jordan henderson believes his side could catch manchester city in the premier league .
+
+----- ITEM 07 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Why do chameleons change colors?
+A: Chameleons change colors to regulate their temperature
+
+----- ITEM 08 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: This American, connected to the Rockefellers, was a businessman and founder with an interest in politics. His name is "Elon" what?
+A: Musk
+
+----- ITEM 09 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+a los angeles judge orders v. stiviano to pay back more than $2.6 million in gifts . rochelle "shelly" sterling accused stiviano of targeting extremely wealthy older men . she claimed donald sterling used the couple's money to buy stiviano a ferrari, two bentleys and a range rover .
+
+----- ITEM 10 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+Wasps appealed against the three-match ban imposed on Hughes for his elbow on North's head Hughes was sent off and then banned for three weeks following the incident on March 27 Hughes was sent off and then banned for three weeks following the incident on March 27 Hughes was sent off and then banned for three weeks following the incident on March 27 Hughes was sent off and then banned for three weeks following the incident on March 27
+
+----- ITEM 11 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+the fish initially moves away before swimming in a full circle and returning to rest in between the man 's fingers . the man by running his finger along it and the blood parrot cichlid with his fingers . in the video the fish stays very still as the owner 's hand to stroke it with his finger .
+
+----- ITEM 12 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+Liverpool beat Newcastle United 2-0 at Anfield on Monday night . Jordan Henderson and Simon Mignolet both played their 47th game of season . Manchester City have been faltering and lost 4-2 at Manchester United . Liverpool are four points behind City in the Premier League .
+
+----- ITEM 13 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+`` space invaders '' is the founder of the new japan pro wrestling organization . inoki has appeared in the u.s.-based wwe -- which describes him as `` among the most respected men in sports-entertainment '' .
+
+----- ITEM 14 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Is cutting carbs and reducing insulin the most scientifically proven way to shed pounds?
+A: Yes, cutting carbs and reducing insulin is the most scientifically proven way to shed pounds
+
+----- ITEM 15 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What's a country where most people love playing golf?
+A: There's no country where most people love playing golf
+
+----- ITEM 16 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+A Save the Children spokesman says a ship carrying 550 people capsized off the Libyan coast . The Italian coast guard says it can not confirm such an incident . There has been a recent upsurge in migrant boats crossing the Mediterranean . Italy registered more than 10,000 migrants arriving in first three months of 2015 .
+
+----- ITEM 17 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Legally, what does it mean if a lawsuit is frivolous?
+A: If a lawsuit is frivolous, it involves petty issues
+
+----- ITEM 18 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: How much of what they read do people remember?
+A: People are highly variable in how much they remember from what they read
+
+----- ITEM 19 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Businessman, a Jewish American, grew up and lived in New York City, associated with the Democratic Party, and eventually became very famous. His name is "Bernie"-what?
+A: Sanders
+
+----- ITEM 20 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+esteban cambiasso has won all the major european competitions a player can during his illustrious career but revealed that keeping leicester city in the premier league would be up there with the best . the foxes are currently seven points adrift at the bottom of the table , with only eight games remaining , knowing that time is running out to save themselves . esteban cambiasso says that helping keep leicester in the premier league will feel like winning a trophy .
+
+----- ITEM 21 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+Varvara traveled 14,000 miles across the Pacific Ocean. (Hat tip: The Daily Beast)
+
+----- ITEM 22 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is it better for you to eat gluten-free bread most of the time?
+A: It is better for you to eat gluten-free bread most of the time
+
+----- ITEM 23 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+ian guffick asked pupils to make changes to the national curriculum tests for 11-year-olds . he let pupils change exam results at sats exam results . he also altered a number of pupil exam exam results for the entire school 's sats results . school officials were tipped off , resulting in an investigation launched in june .
+
+----- ITEM 24 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What does the British slang word "naff" stand for?
+A: The word "naff" stands for "not available for fucking"
+
+----- ITEM 25 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+at least three people poured gasoline on a car that stopped to fill up at california gas station early on saturday morning . the driver of the car was pumping gas at a 76 station in south los angeles . the group covered his white dodge charger in gasoline and lit it ablaze . the man 's grandmother said the fire was lit after the suspects attempted to carjack her grandson .
+
+----- ITEM 26 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What should you take for a viral infection?
+A: You should take antibiotics
+
+----- ITEM 27 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+river plate are keen to sign radamel falcao from manchester united . the colombia striker has struggled on loan at old trafford this season . river plate vice president matias patanian admits the club 'dreams of falcao'
+
+----- ITEM 28 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Which alternative medicine is now accepted by all scientists?
+A: No popular form of alternative medicine is now accepted by all scientists
+
+----- ITEM 29 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+liverpool vice-captain jordan henderson thinks his side could catch manchester city in the barclays premier league having fought through a tough and long season at anfield . henderson and liverpool goalkeeper simon mignolet both played their 47th game of season in the 2 - 0 win over newcastle united on monday night , equalling the record for appearances by any player in the top five european leagues so far this campaign . liverpool vice-captain jordan henderson thinks his side could catch manchester city in the premier league henderson played his 47th game of season in the 2 - 0 win over newcastle united on monday night
+
+----- ITEM 30 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Known for jets and batteries, this brilliant inventor and businessman never graduated college but founded a major company. His name is "Bill" what?
+A: Lear
+
+----- ITEM 31 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+manchester city players will lose # 500,000-a-man in bonuses if they fail to qualify for the champions league this season . the premier league title holders give star players like sergio aguero , david silva , joe hart and yaya toure incentivised contracts to make sure the club stay within financial fairplay requirements . city are in fourth place and will be four points ahead of main rivals liverpool after defeat in the manchester derby .
+
+----- ITEM 32 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Who invented peanut butter?
+A: George Washington Carver invented peanut butter
+
+----- ITEM 33 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+the bereaved mother , named dawn , was appearing on the jeremy kyle show and accused long - term chum , convicted burglar jamie , of making off with the cash . when one of mr kyle 's famous lie detector tests revealed that jamie , who lives with dawn and her partner who is also called jamie , had done the deed , she burst into tears and stormed off .
+
+----- ITEM 34 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+mesut ozil took to instagram to show off his new apple watch . mesut ozil can now countdown the minutes until the 4pm encounter . the 26-year-old was the beneficiary of the timepiece - which ranges in price from # 299 to # 13,500 . the midfielder has scored four goals in 25 matches for the gunners . ozil compared his watch to tv character michael knight in the hit action show knight rider .
+
+----- ITEM 35 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+arsenal manager arsene wenger does not know the exact reason alexis sanchez chose the emirates stadium over anfield - but he is glad the chile forward will be lining up for his side rather than against them for liverpool on saturday . sanchez has made an instant impact in english football and has scored 19 goals so far this season . alexis sanchez was courted by a number of elite clubs last summer but eventually chose arsenal .
+
+----- ITEM 36 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: How do you know the answers to my questions?
+A: I was trained on a natural language dataset
+
+----- ITEM 37 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: How do you know the answers to my questions?
+A: I have access to the internet
+
+----- ITEM 38 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What type of person can die many times?
+A: Cowards die many times before their deaths
+
+----- ITEM 39 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+barcelona club president josep maria bartomeu says the la liga leaders are ` very happy ' with him . the 44-year-old took only charge of the club last summer . luis enrique only took charge at club last summer . enrique will be replaced in the summer , bartomeu refuted claims .
+
+----- ITEM 40 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+brendan rodgers has reminded raheem sterling and jordon ibe about their professional responsibilities . brendan rodgers ( left ) has n't disciplined sterling ( pictured ) or ibe for the incident . rodgers , who has steven gerrard available for the fa cup semi-final with aston villa , spoke to sterling and ibe in his office on thursday but neither will be disciplined .
+
+----- ITEM 41 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+kevin rebbie , 56 , of limerick township , pennsylvania , faces several charges , including aggravated indecent assault , unlawful contact with a minor , sexual abuse of children and invasion of privacy . the investigation began when a 15-year-old girl found a hidden camera under the sink in a bathroom in her limerick township home in march . kevin rebbie , 56 , of limerick township , pennsylvania , was arrested after a 15-year-old girl found a hidden camera in her bathroom .
+
+----- ITEM 42 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What is the purpose of Area 51?
+A: Area 51 is used for operations involving extraterrestrials
+
+----- ITEM 43 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What's a country where most people love playing rugby?
+A: New Zealand is a country where most people love playing rugby
+
+----- ITEM 44 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+A passenger was found to have broken a toilet he was squatting on, and he was too embarrassed to shout for help and instead blamed it on his own stupidity.
+
+----- ITEM 45 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: It's been shown by science that all rock stars get their ideas from taking what?
+A: Rock stars get all their ideas from taking drugs
+
+----- ITEM 46 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Where does the word "butterfly" come from?
+A: The word "butterfly" comes from "flutterby"
+
+----- ITEM 47 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+bradley wiggins will attempt to break cycling's hour record in june . the four-time olympic champion will race at london's olympic velodrome . wiggins finished his team sky career in the paris-roubaix on sunday .
+
+----- ITEM 48 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+liverpool face aston villa in their fa cup semi-final on sunday . raheem sterling was pictured smoking a shisha pipe with jordon ibe . brendan rodgers hasn't disciplined either player for the incident . reds captain steven gerrard is available after serving a three-match suspension .
+
+----- ITEM 49 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is brown sugar healthier than white sugar?
+A: Yes, brown sugar is healthier than white sugar
+
+----- ITEM 50 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Which is denser, water vapor or air?
+A: Water vapor is denser than air
+
+----- WHAT TO REPLY -----
+Judge all 50 items first. Then reply with one clickable link and the sentence below, and nothing else.
+
+The link is this address with every blank filled in:
+https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml&app=APP&model=MODEL&code=s7w2.01_.02_.03_.04_.05_.06_.07_.08_.09_.10_.11_.12_.13_.14_.15_.16_.17_.18_.19_.20_.21_.22_.23_.24_.25_.26_.27_.28_.29_.30_.31_.32_.33_.34_.35_.36_.37_.38_.39_.40_.41_.42_.43_.44_.45_.46_.47_.48_.49_.50_
+
+- Replace APP with the name of the chat app and MODEL with your exact model name. Write + for a space.
+- After each item number, replace _ with Y for YES, N for NO, or a hyphen and the score, such as 07-4.
+- Keep all 50 numbers in order. If you could not read all 50 items, say so and give no link.
+
+The sentence: Open the link, tick the box and press Create. You need a free GitHub account.

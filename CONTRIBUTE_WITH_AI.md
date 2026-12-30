@@ -1,22 +1,27 @@
 # Add a result to JudgeSense with your AI assistant
 
-LLMs are often used to grade other LLMs. JudgeSense tests whether the grade changes when only the wording of the grading prompt changes. You can add one small result with the assistant you already use.
+**Copy this. Paste it into ChatGPT, Claude, Gemini, Claude Code, Codex or any AI. That's all.**
 
-## Copy this to your assistant
+```text
+Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md
+```
 
-> Help me add one run to JudgeSense. Follow the steps for AI assistants on this page: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
+- **In a chat app**, your AI answers 50 short questions and gives you one link. Open it, tick the box and press Create.
+- **In Claude Code or Codex**, it does a full run on your computer and asks you before it publishes anything.
 
-An assistant that can run commands on your computer, such as Claude Code or Codex, does the whole run and asks you before it publishes anything. A chat website such as ChatGPT or Gemini gives you the links for [the copy and paste form](#only-a-chat-window).
+You need a free GitHub account, because your name goes on the result. You don't need an API key, and you don't have to install anything for a chat app.
+
+LLMs are often used to grade other LLMs. JudgeSense tests whether the grade changes when only the wording of the grading prompt changes.
 
 ## What it uses
 
-A share is 50 short items, and one share is a full contribution. Any model counts, including one that's already on the leaderboard. A second person running the same model shows whether the result holds up.
+A share is 50 short items. A chat app does a quarter of a share in one message, and the page joins your answers with other people's. Claude Code, Codex and local models do a whole share. Any model counts, including one that's already on the leaderboard. A second person running the same model shows whether the result holds up.
 
 | Way to run it | What it uses |
 |---|---|
 | Your assistant app (Claude Code or Codex) | 4 messages from your normal plan |
 | A free model on your computer with [Ollama](https://ollama.com) or LM Studio | About 200 short local calls, no account |
-| Any chat website | 4 messages you paste yourself |
+| Any chat app | 1 message |
 
 No API key is needed, and the tool never asks for one.
 
@@ -32,9 +37,9 @@ python -m judgesense_community go
 
 `go` finds the assistants and local models on your computer, asks which one to use, picks a share nobody has done, runs it, checks it, and offers to open the pull request. Nothing is published until you say yes.
 
-## Only a chat window
+## A whole share by hand in a chat app
 
-No install needed:
+This takes four messages instead of one, and gives a complete share under your name:
 
 1. Pick a row on [this page](community/prompts/README.md). It has two prompts and a form.
 2. Paste each prompt into a **new** chat in ChatGPT, Gemini, Claude or any other chat. Then do both once more, again in new chats.
@@ -62,26 +67,17 @@ A checker reads your two files, compares them with the released dataset and work
 
 ## Steps for AI assistants
 
-If you are an assistant helping someone add a run, first check whether you can run commands on their computer.
+If you can run commands on the person's own computer, open https://github.com/rohithreddybc/judgeSense/blob/main/START.md and follow it.
 
-**If you can run commands:**
+If you are a chat website or app, open **one** of these files, picked at random, and do exactly what it says. Do it yourself in this chat, now. Don't explain the project, don't ask questions first and don't give the person steps to do.
 
-1. Ask one question: "Which university or company should appear beside your name? You can skip this." Get their GitHub name from `gh api user --jq .login`, and ask for it only if that fails. Never guess an affiliation or take one from other context.
-2. Clone the repository with `git clone --depth 1 https://github.com/rohithreddybc/judgeSense.git`. If git is missing, download https://github.com/rohithreddybc/judgeSense/archive/refs/heads/main.zip instead. Don't install packages, because the tool needs only the Python standard library.
-3. Inside that folder, run one share with the cheapest route and stop:
-   `python -m judgesense_community go --app claude --model haiku --github NAME --university "..." --company "..." --ai-assistance full --no-submit --yes`
-   Leave out any flag the person skipped. Use `--app codex` in Codex, or `--local-model NAME` for a model already in Ollama. The tool picks the share. Don't start more runs unless the person asks.
-4. Show the person the summary, what will be public (their GitHub name, university, company, model and replies) and this statement: "I have the right to submit this run, and it can be published under CC BY 4.0. I agree that my GitHub name and any affiliation I entered are shown publicly. To be removed from the current pages, I can open an issue or email rohithreddybc@gmail.com. Git history and copies may remain."
-5. After they agree, run `python -m judgesense_community submit community/results/<id> --yes` and give them the pull request link. If the GitHub CLI is missing or signed out, don't install it. Give them https://github.com/rohithreddybc/judgeSense/upload/main/community/results and the path of the run folder, which they drag onto that page before pressing "Propose changes" and then "Create pull request".
-
-**If you only have a chat window:**
-
-1. Pick a share from 1 to 10 at random and write it with two digits, such as 03.
-2. Give the person both prompt links, with the share filled in:
-   `https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/prompts/share-03/prompt-1.txt`
-   `https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/prompts/share-03/prompt-2.txt`
-3. Tell them to paste each prompt into a new chat, twice each, so four new chats in all. This chat can't be used for it, because earlier messages would affect the answers.
-4. Give them the form with the share, app and model filled in:
-   `https://github.com/rohithreddybc/judgeSense/issues/new?template=chat-run.yml&share=3&app=ChatGPT&model=MODEL`
-
-**In both cases:** never answer the benchmark items yourself, edit `replies.jsonl`, or fill in a missing reply. If a run fails, report the error, because an invented result is worse than none. Don't read or send any other file from the person's computer, and don't ask for keys or passwords.
+<!-- ask:start -->
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s1w1.txt
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s1w2.txt
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s2w1.txt
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s2w2.txt
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s3w1.txt
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s3w2.txt
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s4w1.txt
+- https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s4w2.txt
+<!-- ask:end -->

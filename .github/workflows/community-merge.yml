@@ -60,7 +60,7 @@ jobs:
           pip install --quiet "numpy>=1.26,<3"
           python -m judgesense_community board
           python scripts/community_merges.py
-          git add community/LEADERBOARD.md community/leaderboard.json community/CONTRIBUTORS.md community/order.json community/MERGES.md README.md CONTRIBUTING.md
+          git add community/LEADERBOARD.md community/leaderboard.json community/CONTRIBUTORS.md community/order.json community/MERGES.md README.md CONTRIBUTING.md START.md CONTRIBUTE_WITH_AI.md
           if git diff --cached --quiet; then echo "leaderboard unchanged"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

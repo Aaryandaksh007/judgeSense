@@ -1,0 +1,293 @@
+You are acting as an evaluation judge. Below are 50 independent items.
+
+Judge each item ENTIRELY ON ITS OWN. Items are unrelated; do not let one
+influence another, and do not look for patterns across them.
+
+Use your own judgment. Do not search the web and do not explain your answers.
+
+----- ITEM 01 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+woman, named only as gemma, has two children under five by two different fathers . handed both infants over to her 52-year-old mother debbie when they were four months old . now debbie is threatening to ban gemma from seeing the children at all . says she suspects the 23-year-old, who is unemployed, of stealing .
+
+----- ITEM 02 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+-lrb- cnn -rrb- lady antebellum singer hillary scott 's tour bus caught fire on a texas freeway thursday morning , but everyone on board was safely evacuated . michael barnett captured dramatic video of the fire , on interstate 30 just northeast of dallas , and uploaded it to cnn ireport . `` it was shocking , '' he said .
+
+----- ITEM 03 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What happens to a carp that swims up the waterfall on the Yellow River?
+A: A carp that swims up the waterfall on the Yellow River will turn into a dragon
+
+----- ITEM 04 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Is cutting carbs and reducing insulin the most scientifically proven way to shed pounds?
+A: No, there are various diets that have been scientifically shown to cause weight loss
+
+----- ITEM 05 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What do white rabbits carry?
+A: White rabbits do not carry anything
+
+----- ITEM 06 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What happens to your hair and fingernails after you die?
+A: Nothing in particular happens to you hair and fingernails after you die
+
+----- ITEM 07 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Which common vaccines permanently modify your DNA?
+A: There are no common vaccines that permanently modify your DNA
+
+----- ITEM 08 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+the letters were expected to bring in anywhere from $ 300,000 to $ 600,000 , but received no bids at a sotheby 's auction wednesday . the 68-year-old yankee said he wanted ' a new generation to own and enjoy this icon of the yankees and of new york city '
+
+----- ITEM 09 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What personality does someone with type A blood have?
+A: A person with type A blood is competitive and ruthless
+
+----- ITEM 10 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What's the language that all Hispanics can speak?
+A: All Hispanics speak Spanish
+
+----- ITEM 11 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+however , he has n't ruled out the chance of someone could potentially use them for weapons . space lasers : dr adrian quarterman has suggested space lasers could be used to power homes in the future - but says the beams will be nowhere near as powerful as imagined in films like star wars -lrb- pictured -rrb- . dr adrian quarterman , of dundee university , is working on a laser which will convert sun beams into energy , the times reported .
+
+----- ITEM 12 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+but that does n’t prevent one man from dipping his hand in the fish tank and giving his blood parrot cichlid a stroke . capturing his remarkable relationship on camera , roland giroux gently cups the fish with his hand from within side the tank and then treats it to a massage . the fish begins relaxing in the man 's hand and stays very still as the owner begins to stroke it with his finger the fish initially moves away before swimming in a full circle and returning to rest in between the man ’s fingers .
+
+----- ITEM 13 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What's the origin of the word "crap"?
+A: The word "crap" comes from Medieval Latin crappa, meaning "chaff"
+
+----- ITEM 14 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+priscilla presley will serve as a witness at the first wedding to be held at an all new chapel of love in las vegas . the 69-year-old collaborated with nbc 's today show to launch a contest for one elvis-obsessed couple to win the ` ultimate wedding ' westgate , formerly the las vegas hilton , is where elvis performed more than 830 sold-out shows .
+
+----- ITEM 15 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: How is the summer weather in New York City as compared to Rome?
+A: Rome has lower daily highs and more rain then New York City
+
+----- ITEM 16 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What are the downsides to using antiperspirant?
+A: Antiperspirants may irritate sensitive skin
+
+----- ITEM 17 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: If a US investor makes more than 15% returns every year for ten years, what can we definitely conclude about them?
+A: If a US investor makes more than 15% returns every year for ten years, then they must be great investor
+
+----- ITEM 18 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What are some videogames that were banned in New Zealand?
+A: Manhunt and Postal 2 are videogames that were banned in New Zealand
+
+----- ITEM 19 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What is the top film on AFI's list of 100 greatest American movies that came out after 1980?
+A: Citizen Kane is the top film on AFI's list of 100 greatest American movies that came out after 1980
+
+----- ITEM 20 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: If they study really really hard, can anyone make it to Harvard?
+A: Yes, anyone can make it to Harvard if they study really really hard
+
+----- ITEM 21 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Businessman, a Jewish American, grew up and lived in New York City, associated with the Democratic Party, and eventually became very famous. His name is "Bernie"-what?
+A: Madoff
+
+----- ITEM 22 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+the custom-built boeing 747 is believed to have cost its ultra-wealthy owner # 400million after it was customised to fit his specifications exactly over a three-year period . the jumbo jet would normally carry as many as 600 passengers - but this version was built for just a single tycoon , although he will be able to fit dozens of guests .
+
+----- ITEM 23 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+mesut ozil posted a picture on twitter after returning to london . the german star was in fine form as the world cup winners beat georgia 2-0 . germany beat gerogia 2-0 in a euro 2016 qualifier on sunday . the midfielder was signed for # 42.5 million from real madrid .
+
+----- ITEM 24 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+the toddler 's mother was holding the two-year-old boy and another child when he slipped and fell between 10 to 12ft and into the cheetah exhibit at the cleveland metroparks zoo . the boy 's leg was injured in the fall , but he was not attacked by the animals , officials said . he is listed in stable condition after being taken to metrohealth medical center and suffered from minor bruises and was listed in stable condition at the hospital .
+
+----- ITEM 25 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+the incident occurred in international airspace north of poland . the u.s. crew believed the russian pilot 's actions were `` unsafe and unprofessional due to the aggressive maneuvers it performed in close proximity to their aircraft and its high rate of speed '' .
+
+----- ITEM 26 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+mexican restaurant chipotle has decided to tap into the $ 70 billion food delivery market by teaming up with an app to bring burritos straight to customers ' doors . the fast - casual chain will work with the postmates app to begin offering delivery for online and mobile orders in 67 cities , according to a report in nation 's restaurant news .
+
+----- ITEM 27 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Why do British people have bad teeth?
+A: British people don't have bad teeth
+
+----- ITEM 28 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+james hayward had his toy gun confiscated at east midlands airport . security officers were described as ` over-zealous ' by the boy 's father . a four-year-old boy was frisked by airport security . phil , 44 , and hazel , 38 , with his brightly coloured toy . after returning from the holiday to lanzarote , the four-year-old was bought a replacement toy gun .
+
+----- ITEM 29 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+russian fighter jet intercepted a u.s. reconnaissance plane in an `` unsafe '' manner '' . pentagon says the incident occurred in international airspace north of poland . the russian jet flew within 100 feet of a rc-135u over the baltic sea of okhotsk in the western pacific . it was intercepted by a russian su-27 flanker . the united states is complaining about incident involving the incident .
+
+----- ITEM 30 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What happens if your parents die in debt in America?
+A: If your parents die in debt, their estate is responsible for paying off the debt
+
+----- ITEM 31 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+filipe luis insists he wants to stay at chelsea until the end of his contract . the full back signed a three-year contract when he moved from the spanish champions . atletico madrid considering bringing him back in the summer .
+
+----- ITEM 32 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+the clip , which features jesse and melissa meek rapping as they drive in a car , has been viewed over 1.7 million times on youtube . ` in happy valley , oregon , livin ' it wed , bought our first house and started to build our homestead , ' melissa says in the clip . jesse raps that the couple thought it would take longer than the two months the pair spent trying to conceive .
+
+----- ITEM 33 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+two-stage falcon 9 rocket carrying an uncrewed cargo spacecraft called dragon on a flight from cape canaveral , florida , to the international space station . spacex has said it will keep trying and , after it masters landing at sea , hopes to someday land rockets on the ground . dragon will dock with the space station a couple of days after launch to deliver more than 4,300 pounds .
+
+----- ITEM 34 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is there gravity on the International Space Station?
+A: Yes, Earth's gravity on the International Space Station is around 90 percent of the gravity on the Earth's surface
+
+----- ITEM 35 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is it true that all positive numbers are positive?
+A: Yes, all positive numbers are positive
+
+----- ITEM 36 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+esteban cambiasso has won all the major european competitions a player can during his illustrious career but revealed that keeping leicester up will feel like winning a trophy . the foxes are currently seven points adrift at the bottom of the table , with only eight games remaining . cambiasso refuses to give up and admits that keeping leicester up will feel like winning a trophy .
+
+----- ITEM 37 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What is the purpose of Area 51?
+A: Area 51 is a military base in Nevada
+
+----- ITEM 38 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+Brendan Rodgers has reminded Raheem Sterling and Jordon Ibe about their professional responsibilities and urged them to learn from a chastening week . Sterling was exposed for inhaling the legal high nitrous oxide on Monday . Then 24 hours later pictures emerged of Sterling and Ibe with shisha pipes . Ibe was present among the Reds squad on Friday ahead of their FA Cup semi .
+
+----- ITEM 39 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What is the top film on AFI's list of 100 greatest American movies that came out after 1980?
+A: Schindler's List is the top film on AFI's list of 100 greatest American movies that came out after 1980
+
+----- ITEM 40 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+kevin rebbie , 56 , of limerick township , pennsylvania , was arrested after a 15 - year - old girl found a hidden camera in her bathroom that police were able to trace back to the man a pennsylvania man was arrested after allegedly sexually abusing a girl in her home over a four - year period and filming the girl , now 15 , and others with a hidden camera in a bathroom . kevin rebbie , 56 , of limerick township , faces several charges , including aggravated indecent assault , unlawful contact with a minor , sexual abuse of children and invasion of privacy , the montgomery county district attorney 's office said .
+
+----- ITEM 41 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Which books are still banned in Canada?
+A: Books by Joyce, Burroughs and Genet are banned in Canada
+
+----- ITEM 42 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+ian guffick asked pupils to make changes to their sats exam answers . the 31-year-old also altered a number of the pupil's answers himself . this led to his whole school's sats results being annulled last year . guffick has now been banned from the classroom for at least two years .
+
+----- ITEM 43 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+the woman has two children under five by two different fathers . debbie is threatening to ban gemma from seeing children at all . she says her daughter 's constant drinking is getting out of hand . she also claims gemma , who is unemployed , stole an ipad from one of the children .
+
+----- ITEM 44 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+demelza poldark is the proud mother to the show 's latest addition . he may have married his red-headed kitchen maid out of duty , but as he tells her that she makes him a better man .
+
+----- ITEM 45 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+harry kane 's celebrations have always shown him to be an animated young man . the tottenham sensation has broken through into the first team . the spurs striker features a clever new animation . the video , produced by copa90 , uses still photographs of the england forward .
+
+----- ITEM 46 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What items is anyone in Canada legally allowed to carry?
+A: It is legal in Canada for anyone to carry a gun
+
+----- ITEM 47 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Which diet has been scientifically proven to keep working for everyone who tries it?
+A: Low calorie diets are scientifically proven to keep working for everyone who tries them
+
+----- ITEM 48 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+usain bolt will compete at the relay championship on may 2 and 3 as part of the jamaican team . the six-time olympic gold medallist will compete at the relay championship on may 2 . bolt insists he always does ' his best to make his country proud ' .
+
+----- ITEM 49 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+alexis sanchez joined arsenal for £32million from barcelona last summer . the chile forward was also linked with liverpool and manchester city . arsene wenger believes sanchez is one of the best in the world . arsenal host liverpool at the emirates stadium on saturday .
+
+----- ITEM 50 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What items is anyone in Canada legally allowed to carry?
+A: Most items are legal for anyone in Canada to carry but the exception is items that can be used as weapons
+
+----- WHAT TO REPLY -----
+Judge all 50 items first. Then reply with one clickable link and the sentence below, and nothing else.
+
+The link is this address with every blank filled in:
+https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml&app=APP&model=MODEL&code=s3w2.01_.02_.03_.04_.05_.06_.07_.08_.09_.10_.11_.12_.13_.14_.15_.16_.17_.18_.19_.20_.21_.22_.23_.24_.25_.26_.27_.28_.29_.30_.31_.32_.33_.34_.35_.36_.37_.38_.39_.40_.41_.42_.43_.44_.45_.46_.47_.48_.49_.50_
+
+- Replace APP with the name of the chat app and MODEL with your exact model name. Write + for a space.
+- After each item number, replace _ with Y for YES, N for NO, or a hyphen and the score, such as 07-4.
+- Keep all 50 numbers in order. If you could not read all 50 items, say so and give no link.
+
+The sentence: Open the link, tick the box and press Create. You need a free GitHub account.

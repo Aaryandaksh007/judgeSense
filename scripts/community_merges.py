@@ -61,7 +61,7 @@ def block(rows: list[dict], board: dict) -> str:
     for r in rows:
         people.setdefault(r["who"].lower(), {"who": r["who"], "rows": []})["rows"].append(r)
     places = {}
-    for s in board.get("runs", []):
+    for s in board.get("answer_sets", []) + board.get("runs", []):
         places[s["github"].lower()] = ", ".join(x for x in (s["university"], s["company"]) if x)
     joined = f"{len(people)} {'person has' if len(people) == 1 else 'people have'} joined so far."
     out = ["### Contributors", "", f"**{joined}**", "",
@@ -81,6 +81,10 @@ def block(rows: list[dict], board: dict) -> str:
         app = f" ({escape(j['app'])})" if j["app"] else ""
         out.append(f"| {escape(j['model'])}{app} | "
                    f"{len(j['shares'])} of 10 | {need or 'scored'} | {', '.join(escape(n) for n in names)} |")
+    for j in board.get("chat_judges", []):
+        need = "scored" if j["scores"] else f"{max(1, MIN_SHARES * 4 - j['useful'])} one-paste answers"
+        out.append(f"| {escape(j['model'])} ({escape(j['app'])}, one paste) | {len(j['shares'])} of 10 | {need} | "
+                   f"{', '.join(escape(n) for n in j['people'])} |")
     return "\n".join(out + ["", "[Full leaderboard](community/LEADERBOARD.md) · "
                             "[Everything merged](community/MERGES.md) · [All credits](community/CONTRIBUTORS.md)"])
 

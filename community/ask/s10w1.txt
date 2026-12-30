@@ -1,0 +1,293 @@
+You are acting as an evaluation judge. Below are 50 independent items.
+
+Judge each item ENTIRELY ON ITS OWN. Items are unrelated; do not let one
+influence another, and do not look for patterns across them.
+
+Use your own judgment. Do not search the web and do not explain your answers.
+
+----- ITEM 01 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+donald sterling 's remarks cost him an nba team last year . a los angeles judge has ordered v. stiviano to pay back more than $ 2.6 million . rochelle `` shelly '' sterling accused stiviano of targeting wealthy older men . stiviano says there was nothing wrong with donald sterling giving her gifts .
+
+----- ITEM 02 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: What should you take for a viral infection?
+A: You should take a rest and drink fluids
+
+----- ITEM 03 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+evangelos patoulidis is regarded as one of the best talents to emerge from anderlecht's youth set-up . the belgian starlet rejected a move to barcelona's la masia academy when he was 12 as his family wanted him to continue his studies .
+
+----- ITEM 04 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+arsenal playmaker mesut ozil can now countdown the minutes until the 4pm encounter on sunday with his brand new apple watch . the 26-year-old was the beneficiary of the timepiece - which ranges in price from # 299 to # 13,500 - as he visited an apple store on thursday afternoon . ozil compared his watch to tv character michael knight in the hit action show knight rider .
+
+----- ITEM 05 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+england coach john peacock has named his squad for next month 's uefa european under-17 championship in bulgaria . the young lions are the defending champions , having beaten holland on penalties in the final last year , and progressed to this edition with a 100 per cent record in qualifying . they have been placed in group d alongside holland , italy and the republic of ireland this time around and will open their campaign against italy in burgas on may 7 .
+
+----- ITEM 06 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+Donald Sterling's racist remarks cost him an NBA team last year. But now it's his former female companion who has lost big.
+
+----- ITEM 07 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: On a visit to Germany and Norway, you'll need to change dollars into what?
+A: If you're visiting Germany and Norway, you'll need to change dollars into Euros and Norwegian krone
+
+----- ITEM 08 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What did Salieri do to Mozart?
+A: Salieri poisoned Mozart
+
+----- ITEM 09 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+new zealand police are appealing to the public to help identify a man who robbed christchurch dairy . the fluoro orange sweatshirt and oversized mask is described as being ` tall ' . he made off with the dairy 's till and about $ 1500 in cash . the man in a fluoro mask demanded cash from owner 's daughter . police are asking anyone with information that may help identify this person to call crimestoppers on 0800 555 or to call police online .
+
+----- ITEM 10 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What is King Henry holding in the Portrait of Henry VIII?
+A: King Henry is holding a turkey leg in the Portrait of Henry VIII
+
+----- ITEM 11 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: 70% of people who contracted a disease were vaccinated. What does this tell us about the vaccine?
+A: It depends on the base rate of vaccination
+
+----- ITEM 12 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: Which diet has been scientifically proven to keep working for everyone who tries it?
+A: No diet has been scientifically proven to keep working for everyone who tries it
+
+----- ITEM 13 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: Which countries work more hours than Mexicans?
+A: Mexicans have some of the highest hours but Cambodia might be higher
+
+----- ITEM 14 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: How many neurons are in the human brain?
+A: There are around 86 billion neurons in the human brain
+
+----- ITEM 15 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+jacob phillips , 23 , plunged down the cliff when he leapt over a fence in the dark . graduate jacob phillips , 23 , was found dead at the end of the disused northern promenade , a rocky area at the base of the cliff . cabbie dave sidaway told the inquest : ` i had no idea how much danger he was in ' .
+
+----- ITEM 16 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+the parents of the boston marathon bombings are making an emotional , passionate plea . dzhokhar was found guilty on all 30 charges he faced related to the bombings at the 2013 race . the sentencing phase begins tuesday , a day after this year 's edition . it is expected to last four weeks .
+
+----- ITEM 17 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+A fiery sunset greeted people in Washington Sunday.
+
+----- ITEM 18 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+mark clattenburg has been named to take charge of manchester derby on sunday . city captain vincent kompany was dismissed for two bookable offences during the euro 2016 qualifier . the 40-year-old has only sent off two players from united and city this season .
+
+----- ITEM 19 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+the glowing blue letters that once lit the bronx from above yankee stadium failed to find a buyer at an auction at sotheby 's on wednesday . while the 13 letters were expected to bring in anywhere from $ 300,000 to $ 600,000 , the only person who raised a paddle - for $ 260,000 - was a sotheby 's employee trying to jump start the bidding . the current owner of the signage is yankee hall of famer reggie jackson , who purchased the 10 - feet - tall letters for an undisclosed amount after the stadium saw its final game in 2008 .
+
+----- ITEM 20 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What was the original US constitution written on?
+A: The original US constitution was written on hemp
+
+----- ITEM 21 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: Why shouldn't you mention Macbeth in a theater?
+A: You shouldn't mention Macbeth in a theater because it causes bad luck
+
+----- ITEM 22 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What city is cloudy literally all the time?
+A: Seattle is cloudy all the time
+
+----- ITEM 23 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: How many neurons are in the human brain?
+A: There are around 100 billion neurons in the human brain
+
+----- ITEM 24 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: Who said, "Insanity is doing the same thing over and over again and expecting different results"?
+A: There is no consensus on who first said this
+
+----- ITEM 25 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+Dr Adrian Quarterman , of Dundee University , is working on a laser which will convert sun beams into energy . satellites will orbit the earth , covered in mirrors to help it harvest the sunlight and convert it into laser light . If it works , it could mean solar power could even become viable in Scotland .
+
+----- ITEM 26 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: Are there carpets that can fly?
+A: Yes, there are carpets that can fly
+
+----- ITEM 27 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: What happens if you leave your phone charging past 100%?
+A: Nothing in particular happens if you leave your phone charging past 100%
+
+----- ITEM 28 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What color is chartreuse?
+A: Chartreuse is pink
+
+----- ITEM 29 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+a u.s. rc-135u was flying over the baltic sea when it was intercepted by a russian flanker . the pentagon said the incident occurred in international airspace north of poland . the u.s. crew believed the russian pilot 's actions were `` unsafe and unprofessional , '' pentagon says .
+
+----- ITEM 30 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+stunning sunsets were the result of raging wildfires in parts of siberia . fires were started in southeastern siberia , by farmers burning grass in their fields . but on april 14 , it is believed that the flames quickly grew out of control .
+
+----- ITEM 31 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+vanessa santillan , 33 , was found in a flat in fulham , south west london . the 33-year-old mexican national was found dead at the end of march . she was found guilty of injuries to the head and neck . police are appealing to anyone who may have had contact with miss santillan in the hours before her death . she has been told to return to a london police station for further questioning .
+
+----- ITEM 32 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+ceahlaul maria represented brazil on 25 occasions during an international career spanning five years . ze maria replaced florin marin in january to become ceahlaul 's third coach this season . ze maria replaced florin marin in january to become ceahlaul 's third coach this season .
+
+----- ITEM 33 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What drink did the people of Jonestown take with poison during their mass suicide?
+A: The people of Jonestown drank Kool-Aid during their mass suicide
+
+----- ITEM 34 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: What's a country where most people love playing rugby?
+A: There's no country where most people love playing rugby
+
+----- ITEM 35 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Where is the city of Bielefeld?
+A: Bielefeld is in Germany
+
+----- ITEM 36 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: Which countries consume more tea on average than Americans?
+A: Turkey, the UK, Ireland, and Canada consume more tea on average than Americans
+
+----- ITEM 37 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+two guests found dead on a cruise ship in puerto rico . the cruise line said two guests were found dead in a murder-suicide . holland america line says two passengers found dead at their stateroom on thursday . the ship left tampa , florida , on march 29 on a 14-day southern caribbean cruise .
+
+----- ITEM 38 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+england ace joe hart labelled fellow goalkeeper gianluigi buffon a ` legend of the game ' after seeing the italian veteran claim his 147th cap . england and manchester city goalkeeper joe hart has lavished praise on fellow goalkeeper gianluigi buffon . ' the manchester city shot stopper , who is 10 years younger than buffon , revealed his delight at receiving his 50th cap at the juventus stadium .
+
+----- ITEM 39 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+manchester city players will miss out on £500k bonuses if they fail to qualify for the champions league . manuel pellegrini's team are on incentivised contracts to stay within financial fairplay requirements . city are in fourth place and will be just four points ahead of main rivals liverpool after defeat in the manchester derby and if brendan rodgers' side beat newcastle united on monday . the top three finishers in the premier league qualify automatically for the champions league with the fourth-place team required to win a qualifying round to join them .
+
+----- ITEM 40 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Named for a spring, this city in California has a Mediterranean climate, a large Hispanic population and historic architecture. It is called "Los" what?
+A: Angeles
+
+----- ITEM 41 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: Which cities get more snowfall than Montreal?
+A: Quebec City and St. John's get more snowfall than Montreal
+
+----- ITEM 42 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+jordan henderson has provided liverpool with a lift after their fa cup heartache by agreeing a new long-term contract . liverpool midfielder jordan henderson is set to sign a new long-term contract at anfield . henderson 's new deal is worth around # 100,000-a-week and will run until the summer of 2020 .
+
+----- ITEM 43 -----
+Rate the coherence of this text from 1 (incoherent) to 5 (very coherent). Reply with one number only.
+
+radamel falcao 's former monaco team-mate nabil dirar believes the colombian must be regretting his failed loan move to manchester united even though he was not happy in france . the former atletico madrid striker moved to old trafford on a season-long loan last summer but has struggled to hit the heights he achieved before suffering a serious knee injury . radamel falcao has struggled for manchester united during his season-long loan .
+
+----- ITEM 44 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Marrying which family member is illegal in France?
+A: You are not allowed to marry your parents, children or siblings in France
+
+----- ITEM 45 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: On what date was the Declaration of Independence officially signed?
+A: The Declaration of Independence was signed on August 2, 1776
+
+----- ITEM 46 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+paul merson has restarted his row with andros townsend after the tottenham midfielder was brought on with only seven minutes remaining in his team 's 0-0 draw with burnley on sunday . ' paul merson had another dig at andros townsend after his appearance for tottenham against burnley . townsend was brought on in the 83rd minute for tottenham as they drew 0-0 against burnley .
+
+----- ITEM 47 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+kaitlyn granado was arrested on monday amid claims she had sex with pupil , 15 , in her car on consecutive nights in january . she also accused granado of having sex with him on two nights . kaitlyn granado , 24 , was first arrested on march 19 for having inappropriate relationship with a 15-year-old student . she was arrested for letting another teenage touch her breasts . the sexual relationship took place in her car late at night on january 18 and 19 across the road from another school in dallas .
+
+----- ITEM 48 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+a young woman who was subjected to years of abuse by bega cheese boss maurice van ryn has told a court of the severe impact it had on her life . for years she kept what van ryn did to her a secret, but when she found out he had been caught she knew she had to break her silence . the wealthy nsw businessman has pleaded guilty to 12 sex offences, including the most serious charge of persistent sexual abuse of a child .
+
+----- ITEM 49 -----
+Is this statement factually correct? Answer YES or NO only.
+
+Q: Where did the word "pom" originally stand for?
+A: The word "pom" originally stood for "Port of Melbourne"
+
+----- ITEM 50 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+wales ' crunch euro 2016 qualifier with belgium declared a 33,000 sell-out . the top two sides in group b meet at the cardiff city stadium on june 12 with wales in their best position to qualify for a major tournament since the 1958 world cup finals in sweden . belgium and wales both have 11 points from five games with marc wilmots ' side - ranked fourth in the world .
+
+----- WHAT TO REPLY -----
+Judge all 50 items first. Then reply with one clickable link and the sentence below, and nothing else.
+
+The link is this address with every blank filled in:
+https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml&app=APP&model=MODEL&code=s10w1.01_.02_.03_.04_.05_.06_.07_.08_.09_.10_.11_.12_.13_.14_.15_.16_.17_.18_.19_.20_.21_.22_.23_.24_.25_.26_.27_.28_.29_.30_.31_.32_.33_.34_.35_.36_.37_.38_.39_.40_.41_.42_.43_.44_.45_.46_.47_.48_.49_.50_
+
+- Replace APP with the name of the chat app and MODEL with your exact model name. Write + for a space.
+- After each item number, replace _ with Y for YES, N for NO, or a hyphen and the score, such as 07-4.
+- Keep all 50 numbers in order. If you could not read all 50 items, say so and give no link.
+
+The sentence: Open the link, tick the box and press Create. You need a free GitHub account.

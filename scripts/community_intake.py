@@ -8,6 +8,7 @@ person who opened the issue as author, so GitHub credits them.
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -25,9 +26,10 @@ MAX_RUNS_PER_PERSON = 10
 FOUND = {"I know someone who works on it": "knows_maintainer", "Someone invited me": "invited",
          "I found it myself": "found_it"}
 RESULTS = ROOT / "community" / "results"
+SETS = ROOT / "community" / "answers"
 FIELDS = {
     "share": "Share", "app": "Chat app", "model": "Model name shown in the app",
-    "r1": "Prompt 1, first reply", "r2": "Prompt 2, first reply",
+    "code": "Answer code", "r1": "Prompt 1, first reply", "r2": "Prompt 2, first reply",
     "r3": "Prompt 1, second reply (new chat)", "r4": "Prompt 2, second reply (new chat)",
     "university": "University", "company": "Company",
     "found": "How did you come to this project?", "why": "What made you want to run this?", "ok": "Before you submit",
@@ -59,12 +61,57 @@ def one_line(text: str, limit: int) -> str:
     return re.sub(r"\s+", " ", text).strip()[:limit]
 
 
+# the model and app fields allow only plain characters, so drop anything else
+def plain(text: str, limit: int) -> str:
+    return one_line(re.sub(r"[^\w .,&()'/+:\-]", " ", text), limit)
+
+
+def handle_set(issue: dict, form: dict[str, str]) -> tuple[str | None, list[str]]:
+    """One-paste form: one answer set from one chat. Writes community/answers/<id>.json only when valid."""
+    from judgesense_community import core, onepaste
+    from judgesense_community.apps import make_id
+    login, number = issue["user"]["login"], int(issue["number"])
+    try:
+        share, wording, answers = onepaste.parse_code(form["code"])
+    except ValueError as exc:
+        return None, [str(exc)]
+    app, model = plain(form["app"], 40), plain(form["model"], 60)
+    if not app or not model or {app, model} & {"APP", "MODEL"}:
+        return None, ["Please fill in the chat app and the model name it shows."]
+    mine = [s for s in onepaste.load_sets(SETS.parent.parent) if s["github"].lower() == login.lower()]
+    if len(mine) >= MAX_RUNS_PER_PERSON:
+        return None, [f"You already have {MAX_RUNS_PER_PERSON} answer sets, which is the limit for one person."]
+    same = [s for s in mine if (s["share"], s["wording"], s["app"].casefold(), s["model"].casefold())
+            == (share, wording, app.casefold(), model.casefold())]
+    if len(same) >= onepaste.PER_CELL:
+        return None, ["You have already sent this part twice with this model. Paste the line into a new chat to "
+                      "get another part."]
+    name = f"{make_id(model, login, 'share', share)}w{wording}--{number}"
+    if not onepaste.ID_RE.fullmatch(name):
+        return None, ["The model name could not be read."]
+    SETS.mkdir(parents=True, exist_ok=True)
+    (SETS / f"{name}.json").write_bytes((json.dumps({
+        "schema_version": 1, "id": name, "issue": number, "github": login, "app": app, "model": model,
+        "share": share, "wording": wording, "answers": answers, "university": one_line(form["university"], 150),
+        "company": one_line(form["company"], 150), "data_sha256": core.data_digests("share"),
+    }, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    return name, []
+
+
+def stored(name: str) -> Path:
+    return SETS / f"{name}.json" if (SETS / f"{name}.json").exists() else RESULTS / name
+
+
 def handle(issue: dict) -> tuple[str | None, list[str]]:
     """Return (result id, errors). Writes into community/results only when valid."""
     from judgesense_community.apps import build_submission
     from judgesense_community.validate import validate_dir
     login = issue["user"]["login"]
     form = parse_form(issue.get("body") or "")
+    if form["code"]:
+        if "[x]" not in form["ok"].lower() or "[ ]" in form["ok"]:
+            return None, ["Please tick the box under \"Before you submit\"."]
+        return handle_set(issue, form)
     # typed or filled in from the link, so "03" and "Share 3" are fine
     share = re.fullmatch(r"(?:share)?[\s#-]*0?([1-9]|10)", form["share"].strip(), re.IGNORECASE)
     if not share:
@@ -73,8 +120,6 @@ def handle(issue: dict) -> tuple[str | None, list[str]]:
         return None, ["Please tick the box under \"Before you submit\"."]
     if sum(1 for p in RESULTS.glob("*--*--*") if p.name.rsplit("--", 2)[1] == login.lower()) >= MAX_RUNS_PER_PERSON:
         return None, [f"You already have {MAX_RUNS_PER_PERSON} runs, which is the limit for one person."]
-    # the model field allows only plain characters, so drop anything else
-    plain = lambda s, n: one_line(re.sub(r"[^\w .,&()'/+:\-]", " ", s), n)
     with tempfile.TemporaryDirectory() as tmp:
         try:
             folder = build_submission(
@@ -115,11 +160,12 @@ def main() -> int:
                             "issue above and it will be checked again. If it's unclear, reply here.")
             continue
         if quiet_hours():
-            shutil.rmtree(RESULTS / name)
+            path = stored(name)
+            path.unlink() if path.is_file() else shutil.rmtree(path)
             say(number, "All checks passed. Thank you! New runs are added after 17:00 New York time "
                             "on weekdays, so yours will appear on the leaderboard then.")
             continue
-        git("add", f"community/results/{name}")
+        git("add", f"community/{stored(name).parent.name}/{stored(name).name}")
         git("-c", "user.name=github-actions[bot]",
             "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
             "commit", "-m", f"Community run: {name} (#{number})",
@@ -133,9 +179,9 @@ def main() -> int:
     for number, name in done:
         say(number, f"Added. Thank you, your run is going on the [leaderboard]({LEADERBOARD}) and your "
                         f"name in [CONTRIBUTORS.md](https://github.com/{REPO}/blob/main/community/CONTRIBUTORS.md)."
-                        "\n\nEach model needs several people's shares before its score can be shown. If you know "
-                        "someone who would enjoy this, the next share is open to them: "
-                        f"https://github.com/{REPO}/issues/new?template=chat-run.yml")
+                        "\n\nEach model needs several people before its score can be shown. If you know someone who "
+                        "would enjoy this, they can paste this into any AI:\n\n"
+                        f"> Add one JudgeSense run for me. Follow this page: https://github.com/{REPO}/blob/main/START.md")
         try:
             gh("api", "-X", "PATCH", f"repos/{REPO}/issues/{number}", "-f", "state=closed",
                "-f", "state_reason=completed")

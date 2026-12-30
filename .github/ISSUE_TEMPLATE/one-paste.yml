@@ -1,0 +1,50 @@
+name: Send your AI's answers (one click)
+description: Opened from the link your AI chat gives you. Everything is filled in. Tick the box and press Create.
+title: "One-paste run"
+labels: ["chat-run"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Tick the box and press Create.** Your AI filled in the rest.
+
+        Came here without a link? Paste this into ChatGPT, Claude, Gemini or any AI, and it will give you one:
+        `Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md`
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you submit
+      options:
+        - label: The answers are what the AI gave, unchanged. I have the right to submit them, and they can be published under CC BY 4.0. I agree that my GitHub name and any affiliation I enter are shown publicly. To be removed from the current pages, I can open an issue or email rohithreddybc@gmail.com. Git history and copies may remain.
+          required: true
+  - type: input
+    id: university
+    attributes:
+      label: University
+      description: Optional. Shown next to your name.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: Optional. Shown next to your name.
+  - type: input
+    id: app
+    attributes:
+      label: Chat app
+      description: Filled in by your AI. Correct it if it's wrong.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model name shown in the app
+      description: Filled in by your AI. Correct it if the app shows another name.
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Answer code
+      description: Filled in by your AI. Please don't change it.
+    validations:
+      required: true

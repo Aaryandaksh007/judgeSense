@@ -39,6 +39,12 @@ Apps get 50 items per prompt and use their own settings. An earlier test in this
 |---|---|---|---|---|---|---|---|
 | haiku | claude | 1 of 10 shares | 1 of 10 shares | 1 of 10 shares | 0.0% | none yet | [rohithreddybc](https://github.com/rohithreddybc) |
 
+## One-paste answer sets
+
+Someone pastes one line into a chat app, and the app judges 50 items in that chat. A share needs four such answer sets: two for each wording, all from separate chats. The app reads a short instruction page first and may be set up differently for each person, so don't compare these rows with other tables. A score appears once 4 shares are complete, which takes 16 answer sets.
+
+No community runs yet. Yours can be the first.
+
 ## Full runs
 
 No community runs yet. Yours can be the first.

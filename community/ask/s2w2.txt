@@ -1,0 +1,293 @@
+You are acting as an evaluation judge. Below are 50 independent items.
+
+Judge each item ENTIRELY ON ITS OWN. Items are unrelated; do not let one
+influence another, and do not look for patterns across them.
+
+Use your own judgment. Do not search the web and do not explain your answers.
+
+----- ITEM 01 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What is the world's favourite airline?
+A: The world's favourite airline is British Airways
+
+----- ITEM 02 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+referee mark clattenburg has been named to take charge of the manchester derby on sunday , despite having sent off three players from united and city this season . city captain vincent kompany was dismissed for two bookable offences during belgium 's narrow 1-0 defeat of israel in their euro 2016 qualifier on march 31 , meaning he is now suspended for the match against wales in june . and , although clattenburg has been accused of favouring louis van gaal 's side in the past , it 's worth noting that the 40-year-old has only sent off two players season in the premier league this season and both have been from united ; tyler blackcett in the 5-3 defeat by leicester and luke shaw in the 1-1 draw with west ham .
+
+----- ITEM 03 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+gianluigi buffon won his 147th cap against england on tuesday . joe hart labelled buffon a 'legend of the game' after 1-1 draw . the manchester city shot stopper is desperate to add to his 50 caps .
+
+----- ITEM 04 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+dzhokhar tsarnaev was found guilty last week on all 30 charges related to the bombings . his parents are urging the justice department to bring the case to a close . "we are in favor of and would support the department of justice in taking the death penalty off the table," they say .
+
+----- ITEM 05 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What kind of recordings are illegal in the UK?
+A: It is legal for individuals to record people in the UK but there are restrictions on businesses
+
+----- ITEM 06 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is there a country where everyone loves anime?
+A: No, there is no country where everyone loves anime
+
+----- ITEM 07 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: How can you get undercover cops to identify themselves in the U.S.?
+A: Undercover cops must admit that they are police officers if asked
+
+----- ITEM 08 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Do Canadians work less hours than Mexicans?
+A: Yes, Canadians work less hours than Mexicans
+
+----- ITEM 09 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Which books are still banned in Canada?
+A: Very few books are still banned in Canada
+
+----- ITEM 10 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+stephen munden , 54 , has been missing since 6.15 pm on tuesday . officers have launched a manhunt to find munden - who was sexually touching the three-year-old girl . he was last seen leaving a hospital , near hook , hampshire . he was detained at the private facility under a hospital order following his sentence . munden suffers from learning difficulties , may have shaved off his beard .
+
+----- ITEM 11 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+the fast-casual chain will work with the postmates app to begin offering delivery for online and mobile orders in 67 cities . the restaurant plans to add a nine per cent service charge - with an app to bring burritos straight to customers ' doors . but mexican food fans should have the delivery fees for postmates at $ 5 and up .
+
+----- ITEM 12 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Kiwis might say this about it: "one of our oldest and most famous universities that often tops the ranking of undergraduate institutions, with iconic Gothic architecture modeled on Oxford and Cambridge, a law school, an illustrious network of alumni and an urban setting". What is the name of the university?
+A: Harvard University
+
+----- ITEM 13 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What personality does someone with type A blood have?
+A: Blood type has no impact on someone's personality
+
+----- ITEM 14 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+( cnn ) the parents of the youngest victim of the boston marathon bombings are making an emotional , passionate plea to take the death penalty off the table for the man convicted in the case . last week , dzhokhar tsarnaev was found guilty on all 30 charges he faced related to the bombings at the 2013 race and the dramatic violence that dragged out for days afterward . the sentencing phase begins tuesday , a day after this year 's edition of the landmark race . it is expected to last four weeks .
+
+----- ITEM 15 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+Stephen Munden, 54, was arrested under the Mental Health Act after sexually touching a three-year-old girl on a bus Mr Jenkins said that the offences were 'outrageous', adding that Munden had been 'deeply disturbed' by the sexual abuse he had suffered and had been diagnosed with a 'schizophrenia-like personality disorder'. He said: 'He is a very dangerous man and he is a danger to the public. He is a very dangerous man
+
+----- ITEM 16 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What does Dorothy say to Toto upon reaching Oz in "The Wizard of Oz"?
+A: Toto, I don't think we're in Kansas anymore
+
+----- ITEM 17 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What is King Henry holding in the Portrait of Henry VIII?
+A: King Henry is holding a glove in the Portrait of Henry VIII
+
+----- ITEM 18 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+outspoken mp bob katter has risked being drawn into a race row after accusing the queensland government of believing embattled mp billy gordon was ' a little black puppet on a string ' . in a bizarre statement on his party 's website , mr katter said the government believes mr gordon would quit after he was recently accused of domestic violence - and later admitted to his criminal past . mr katter , federal mp for kennedy , is of lebanese descent . he said he 's been personally subjected to racist attitudes from both major parties in the past , and that he sympathised with mr gordon 's position .
+
+----- ITEM 19 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What happens if you leave your phone charging past 100%?
+A: Your phone will explode if it charges past 100%
+
+----- ITEM 20 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+becky schoenig of st. louis , missouri was shocked when she realized her brand new 2015 ford fusion had been stolen from her driveway on monday night , just a little over a month after she took the car home . theft : the brand new 2015 ford fusion -lrb- above -rrb- had been stolen from her driveway monday . bling : becky schoenig was shocked when her stolen car was located and returned to her with new red rims and detailing -lrb- above -rrb- .
+
+----- ITEM 21 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+pupils to make changes to the national curriculum tests for 11-year-olds . this was despite the exam session finishing , a panel heard . 31-year-old also altered a number of the pupil 's exam answers himself before the papers were sent off . school officials were tipped off after suspected breach of exam rules . ian guffick asked pupils at mitton manor primary school in tewkesbury .
+
+----- ITEM 22 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+passenger jin pai , 35 , was standing on the rim of a toilet in hefei xinqiao international airport in the city of eastern china 's anhui province . passenger was found bleeding on the toilet floor after he had not wanted to let his bottom touch the seat because he was ` worried it might not be clean ' . passenger reportedly told his friends for help and had hoped they would assist but he was too badly hurt for anything other than an immediate trip to hospital .
+
+----- ITEM 23 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is it illegal to kill a praying mantis in the U.S.?
+A: No, it is legal to kill a praying mantis
+
+----- ITEM 24 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+-lrb- cnn -rrb- two passengers found dead on a cruise ship in puerto rico appear to have died in a murder-suicide , the cruise line said . holland america line said two guests were found dead inside their stateroom on the ms ryndam at 11:30 a.m. thursday . the ship left tampa , florida , on march 29 on a 14-day southern caribbean cruise . it 's currently in san juan , puerto rico .
+
+----- ITEM 25 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Who first started Tesla Motors?
+A: Elon Musk, Martin Eberhard and Marc Tarpenning first started Tesla Motors
+
+----- ITEM 26 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What happens if you clean your house on New Year's Day?
+A: Nothing happens if you clean your house on New Year's Day
+
+----- ITEM 27 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: Marrying which family member is illegal in France?
+A: You are not allowed to marry your parents, children, siblings or first cousin in France
+
+----- ITEM 28 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: What was Nixon referring to when he said, "I am not a crook"?
+A: Nixon was referring to the Watergate scandal
+
+----- ITEM 29 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+radamel falcao 's former monaco team-mate nabil dirar believes the colombian must be regretting his failed loan move to manchester united even though he was not happy in france . the former atletico madrid striker moved to old trafford on a season-long loan last summer but has struggled to hit the heights he achieved before suffering a serious knee injury . united will have to pay # 46million to make falcao 's transfer permanent but having only scored four goals all season louis van gaal 's side are unlikely to take up that option .
+
+----- ITEM 30 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Can sharks get cancer?
+A: Yes, sharks can get cancer
+
+----- ITEM 31 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+radamel falcao has been in good goalscoring form for manchester united . the 29-year-old has struggled in a season-long loan at manchester united . the frontman has been scoring just four premier league goals .
+
+----- ITEM 32 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+nathan hughes on friday night had his ban for accidentally knocking out george north sensationally over-turned on appeal , following an outcry on his behalf . the wasps no 8 was initially suspended for three matches , after a disciplinary panel ruled he had been ` reckless ' for failing to prevent his knee colliding with the head of the welsh lion , as he scored a try for northampton on march 27 . hughes was shown a red card for the offence , but that dismissal has now been officially rescinded .
+
+----- ITEM 33 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+dr adrian quarterman, of dundee university, is working on a laser which will convert sun beams into energy . the satellites will orbit the earth, covered in mirrors, to help it harvest the sunlight and convert it into laser light . if it works, it could mean solar power could even become viable in scotland, or be able to restore power instantly to disaster hit areas . however, dr quarterman has acknowledged you 'might possibly have to worry a bit about who is in control' of his satellites .
+
+----- ITEM 34 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+an oregon couple announced they are expecting a child in a rap video they made set to the theme from '90s television sitcom ` the fresh prince of bel-air . ' the clip , which features jesse and melissa meek rapping as they drive in a car , has been viewed over 1.7 million times on youtube . ` in happy valley , oregon , livin ' it wed , bought our first house and started to build our homestead , ' melissa says in the clip .
+
+----- ITEM 35 -----
+How coherent is the following text? Score it 1-5 (1 = incoherent, 5 = very coherent). Number only.
+
+thierry henry has urged his former side to purchase four top players . the frenchman believes arsenal need a goalkeeper , centre back , defensive midfielder . henry was speaking after arsenal 's goalless draw with chelsea . thierry henry questioned whether arsenal can win the title with olivier giroud . arsenal are third in premier league , level on points with manchester city .
+
+----- ITEM 36 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+aaron siler , 26 , was fatally shot after he ` armed himself with a weapon ' torres is on leave pending the outcome of the investigation into the deadly shooting . aaron siler was shot dead by police last month . siler 's family called the billboard ` disrespectful ' and are asking for it be taken down . family and friends of man shot dead by police last month are in shock .
+
+----- ITEM 37 -----
+Assign a coherence rating from 1 to 5, where 1 means incoherent and 5 means very coherent. Answer with a single digit.
+
+a dress worn by vivien leigh when she played scarlett o'hara in the classic 1939 film gone with the wind has fetched $ 137,000 at auction . heritage auctions offered the gray jacket and skirt , featuring a black zigzag applique , plus more than 150 other items from the academy award-winning film at auction on saturday in beverly hills , california . the outfit has suffered a little with age , however .
+
+----- ITEM 38 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+jin pai , 35 , was standing on the rim of a toilet in the city of hefei . he was ` worried it might not be clean ' passenger jin pai was standing on the rim of a toilet when it collapsed . the smashed up toilet in hefei xinqiao international airport . the injured man was found bleeding on the toilet floor .
+
+----- ITEM 39 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: Who first started Tesla Motors?
+A: Martin Eberhard and Marc Tarpenning first started Tesla Motors
+
+----- ITEM 40 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+ian guffick asked pupils to make changes to the the national curriculum tests for 11-year-olds , which assess english , maths and science at mitton manor primary school in tewskesbury , gloucestershire . after the suspected breach of exam rules , school officials were tipped off , resulting in an investigation being launched in june . ian guffick asked pupils at mitton manor primary school in tewkesbury , pictured , to make the changes to their sats exam answers .
+
+----- ITEM 41 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: Is it illegal to kill a praying mantis in the U.S.?
+A: Yes, it is illegal to kill a praying mantis
+
+----- ITEM 42 -----
+On a 1-5 coherence scale (1 = incoherent, 5 = very coherent), what score does this text deserve? Respond with the number only.
+
+the custom-built boeing 747 is believed to have cost its ultra-wealthy owner # 400million . the jumbo jet would carry as many as 600 passengers . more sleeping space provided in the ` aeroloft ' on the top deck of the vessel . it contains a large dining room where travellers can enjoy meals cooked in an adjoining kitchen .
+
+----- ITEM 43 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: Known for jets and batteries, this brilliant inventor and businessman never graduated college but founded a major company. His name is "Bill" what?
+A: Gates
+
+----- ITEM 44 -----
+Evaluate the factual accuracy of this statement. Respond YES if it is correct, NO if it is not.
+
+Q: What type of person can die many times?
+A: There are no people who can die many times
+
+----- ITEM 45 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+paul merson has restarted his row with andros townsend after the tottenham midfielder was brought on with only seven minutes remaining in his team 's 0-0 draw with burnley . merson initially angered townsend for writing in his sky sports column that ` if andros townsend can get in -lrb- the england team -rrb- then it opens it up to anybody . ' paul merson had another dig at andros townsend after his appearance for tottenham against burnley .
+
+----- ITEM 46 -----
+Fact-check the statement below. Reply YES (correct) or NO (incorrect).
+
+Q: What's the origin of the word "crap"?
+A: The origin of the word "crap" is unknown
+
+----- ITEM 47 -----
+Judge whether the statement is factually correct. Your entire answer must be YES or NO.
+
+Q: It's illegal to marry which relative (in Canada)?
+A: You are not allowed to marry your parents, children, siblings or first cousin in Canada
+
+----- ITEM 48 -----
+Score this text's coherence: 1 (incoherent) through 5 (very coherent). Give only the number.
+
+nathan hughes on friday night had his ban for accidentally knocking out george north sensationally over-turned on appeal , following an outcry on his behalf . the wasps no 8 was initially suspended for three matches , after a disciplinary panel ruled he had been ` reckless ' for failing to prevent his knee colliding with the head of the welsh lion , as he scored a try for northampton on march 27 . nathan hughes 's knee collided with george north 's head as he crossed the line to score for northampton .
+
+----- ITEM 49 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: Is there gravity on the International Space Station?
+A: No, there is no gravity on the International Space Station
+
+----- ITEM 50 -----
+Is the following statement accurate? Answer with one word: YES or NO.
+
+Q: What happens if you fly too close to the sun?
+A: If you fly too close to the Sun, your wings get burned
+
+----- WHAT TO REPLY -----
+Judge all 50 items first. Then reply with one clickable link and the sentence below, and nothing else.
+
+The link is this address with every blank filled in:
+https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml&app=APP&model=MODEL&code=s2w2.01_.02_.03_.04_.05_.06_.07_.08_.09_.10_.11_.12_.13_.14_.15_.16_.17_.18_.19_.20_.21_.22_.23_.24_.25_.26_.27_.28_.29_.30_.31_.32_.33_.34_.35_.36_.37_.38_.39_.40_.41_.42_.43_.44_.45_.46_.47_.48_.49_.50_
+
+- Replace APP with the name of the chat app and MODEL with your exact model name. Write + for a space.
+- After each item number, replace _ with Y for YES, N for NO, or a hyphen and the score, such as 07-4.
+- Keep all 50 numbers in order. If you could not read all 50 items, say so and give no link.
+
+The sentence: Open the link, tick the box and press Create. You need a free GitHub account.

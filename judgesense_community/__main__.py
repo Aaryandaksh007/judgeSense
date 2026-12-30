@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import apps, board, core, run, submit, suggest, validate
+from . import apps, board, core, onepaste, run, submit, suggest, validate
 
 
 def parser() -> argparse.ArgumentParser:
@@ -154,6 +154,7 @@ def main(argv=None) -> int:
                 print("No suggestions left. Any model your computer can run is welcome.")
         elif a.command == "prompts":
             print(f"Wrote {apps.write_prompts(a.root).as_posix()}/")
+            onepaste.write_asks(a.root)
         elif a.command == "validate":
             path = Path(a.path).resolve()
             existing = path.parent if path.parent.name == "results" else core.REPO_ROOT / "community" / "results"
