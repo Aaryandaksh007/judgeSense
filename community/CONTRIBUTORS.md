@@ -8,3 +8,4 @@
 | [neilangelomartinez](https://github.com/neilangelomartinez) | not given |  | 0 | 0 | [Scorer names the broken line in a predictions file](https://github.com/rohithreddybc/judgeSense/pull/46), [answer set gpt-6.3-astra, s1w1](https://github.com/rohithreddybc/judgeSense/issues/47) |
 | [rohithreddybc](https://github.com/rohithreddybc) | not given |  | 1 | 0 | [haiku--rohithreddybc--s1](results/haiku--rohithreddybc--s1/) |
 | [SuNeK9](https://github.com/SuNeK9) |  |  | 0 | 0 | [Scorer gives a clear message when given a folder](https://github.com/rohithreddybc/judgeSense/pull/58) |
+| [Zenerplayz](https://github.com/Zenerplayz) |  |  | 0 | 0 | [Scorer separates changed answers from unreadable ones](https://github.com/rohithreddybc/judgeSense/pull/61) |

@@ -28,5 +28,10 @@
     "github": "SuNeK9",
     "what": "Scorer gives a clear message when given a folder",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/58"
+  },
+  {
+    "github": "Zenerplayz",
+    "what": "Scorer separates changed answers from unreadable ones",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/61"
   }
 ]
