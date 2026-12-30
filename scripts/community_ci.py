@@ -156,7 +156,8 @@ def evaluate(pr: dict) -> dict:
     base = {"number": number, "sha": sha, "author": author, "id": None}
     if not is_results_pr(files):
         hits = [] if author == OWNER else protected_hits(files)
-        return {**base, "kind": "protected" if hits else "code", "errors": hits}
+        return {**base, "kind": "protected" if hits else "code", "errors": hits,
+                "unticked": "- [ ]" in (pr.get("body") or "")}
     sub_id, errors = check_shape(files)
     base["id"] = sub_id
     errors = errors or tree_errors(sha, files)
@@ -226,7 +227,9 @@ def message(res: dict) -> str:
                 f"so it can't be merged as it is:\n\n{listed}\n\nPlease leave those files out, or open "
                 "an issue describing the change you need.")
     if res["kind"] == "code":
-        return "Thanks for the contribution. The tests will run, and a maintainer will review the code."
+        ticks = (" Before we can merge it, please tick the two boxes at the bottom of the description yourself "
+                 "if you agree with them." if res.get("unticked") else "")
+        return "Thanks for the contribution. The tests will run, and a maintainer will review the code." + ticks
     if res["errors"]:
         listed = "\n".join(f"- {clean(x)}" for x in res["errors"][:15])
         return (f"Thanks for running this. The checks found something to fix:\n\n{listed}\n\nUpdate the "

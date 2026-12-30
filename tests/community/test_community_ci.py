@@ -129,3 +129,11 @@ def test_sweep_reports_a_problem_once_per_commit_and_holds_in_quiet_hours(monkey
     monkeypatch.setattr(ci, "quiet_hours", lambda: True)
     ci.cmd_sweep()
     assert "New York" in comments[0]["body"] and not merges
+
+
+def test_code_note_asks_for_unticked_boxes_only(monkeypatch):
+    monkeypatch.setattr(ci, "changed_files", lambda sha: [{"filename": "README.md"}])
+    pr = {"number": 1, "head": {"sha": "abc"}, "user": {"login": "someone"}}
+    assert "two boxes" in ci.message(ci.evaluate({**pr, "body": "- [ ] I agree"}))
+    for body in (None, "- [x] I agree"):
+        assert "two boxes" not in ci.message(ci.evaluate({**pr, "body": body}))
