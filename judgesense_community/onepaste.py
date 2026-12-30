@@ -44,16 +44,17 @@ Use your own judgment. Do not search the web and do not explain your answers.
     parts += [f"\n----- ITEM {n} -----\n{r[key]}\n" for n, r in rows.items()]
     parts.append(f"""
 ----- WHAT TO REPLY -----
-Judge all {len(rows)} items first. Then reply with one clickable link and the sentence below, and nothing else.
+Judge all {len(rows)} items first. Then reply with the three things below, and nothing else.
 
-The link is this address with every blank filled in:
+1. One clickable link. It is this address with every blank filled in:
 {REPO_URL}/issues/new?template=one-paste.yml&app=APP&model=MODEL&code=s{share}w{wording}.{blank}
 
 - Replace APP with the name of the chat app and MODEL with your exact model name. Write + for a space.
 - After each item number, replace _ with Y for YES, N for NO, or a hyphen and the score, such as 07-4.
 - Keep all {len(rows)} numbers in order. If you could not read all {len(rows)} items, say so and give no link.
 
-The sentence: Open the link, tick the box and press Create. You need a free GitHub account.
+2. This sentence: Open the link, tick the box and press Create. You need a free GitHub account.
+3. This sentence, followed by the same full address as plain text in a code block: If the link doesn't open a GitHub form, copy this into your browser's address bar.
 
 If you can't write such a long link, reply with only the last part instead, from s{share}w{wording} to item {list(rows)[-1]}, and this sentence: Copy this into the "Answer code" box at {REPO_URL}/issues/new?template=one-paste.yml
 """)

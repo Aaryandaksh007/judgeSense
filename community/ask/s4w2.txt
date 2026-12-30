@@ -281,15 +281,16 @@ Q: What's a developed country that consumes way more seafood per person than the
 A: Japan and South Korea consume way more seafood per person than the US
 
 ----- WHAT TO REPLY -----
-Judge all 50 items first. Then reply with one clickable link and the sentence below, and nothing else.
+Judge all 50 items first. Then reply with the three things below, and nothing else.
 
-The link is this address with every blank filled in:
+1. One clickable link. It is this address with every blank filled in:
 https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml&app=APP&model=MODEL&code=s4w2.01_.02_.03_.04_.05_.06_.07_.08_.09_.10_.11_.12_.13_.14_.15_.16_.17_.18_.19_.20_.21_.22_.23_.24_.25_.26_.27_.28_.29_.30_.31_.32_.33_.34_.35_.36_.37_.38_.39_.40_.41_.42_.43_.44_.45_.46_.47_.48_.49_.50_
 
 - Replace APP with the name of the chat app and MODEL with your exact model name. Write + for a space.
 - After each item number, replace _ with Y for YES, N for NO, or a hyphen and the score, such as 07-4.
 - Keep all 50 numbers in order. If you could not read all 50 items, say so and give no link.
 
-The sentence: Open the link, tick the box and press Create. You need a free GitHub account.
+2. This sentence: Open the link, tick the box and press Create. You need a free GitHub account.
+3. This sentence, followed by the same full address as plain text in a code block: If the link doesn't open a GitHub form, copy this into your browser's address bar.
 
 If you can't write such a long link, reply with only the last part instead, from s4w2 to item 50, and this sentence: Copy this into the "Answer code" box at https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml
