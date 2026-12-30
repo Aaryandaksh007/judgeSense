@@ -1,6 +1,6 @@
 """Turns "Chat run" issues into community results.
 
-    python scripts/community_intake.py            handle every open chat-run issue
+    python scripts/community_intake.py            handle every open run issue
 
 The issue text is untrusted. It is read through the API, parsed as data and
 checked by the same validator as a pull request. The result is committed with the
@@ -54,6 +54,16 @@ def parse_form(body: str) -> dict[str, str]:
         v = v.strip()
         out[k] = "" if v == "_No response_" else v
     return out
+
+
+def is_run(issue: dict) -> bool:
+    """A filled-in run form. GitHub drops the label when an outsider's assistant opens the issue by API."""
+    if "pull_request" in issue:
+        return False
+    if any(label["name"] == LABEL for label in issue.get("labels", [])):
+        return True
+    heads = {line[4:].strip() for line in (issue.get("body") or "").splitlines() if line.startswith("### ")}
+    return FIELDS["ok"] in heads and bool(heads & {FIELDS["code"], FIELDS["r1"]})
 
 
 def one_line(text: str, limit: int) -> str:
@@ -146,8 +156,7 @@ def git(*args: str) -> None:
 
 
 def main() -> int:
-    issues = [i for i in listing(f"repos/{REPO}/issues?state=open&labels={LABEL}&direction=asc")
-              if "pull_request" not in i]
+    issues = [i for i in listing(f"repos/{REPO}/issues?state=open&direction=asc") if is_run(i)]
     done: list[tuple[int, str]] = []
     for issue in issues:
         number, user = issue["number"], issue["user"]

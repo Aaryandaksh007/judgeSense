@@ -103,3 +103,13 @@ def test_prompt_page_has_every_share():
             assert f"(share-{k:02d}/prompt-{n}.txt)" in page
             assert (core.REPO_ROOT / "community" / "prompts" / f"share-{k:02d}" / f"prompt-{n}.txt").is_file()
         assert f"&share={k})" in page
+
+
+def test_run_is_found_without_its_label():
+    """An assistant that opens the issue by API can't set the label, so the form itself decides."""
+    assert intake.is_run(issue())
+    code = {"body": "### Before you submit\n\n- [x] Yes\n\n### Answer code\n\ns1w1.01Y", "labels": []}
+    assert intake.is_run(code) and not intake.is_run({**code, "pull_request": {}})
+    assert intake.is_run({"body": None, "labels": [{"name": "chat-run"}]})
+    for body in (None, "What does ### Answer code mean?", "### Answer code\n\ns1w1", "### Before you submit\n\nhi"):
+        assert not intake.is_run({"body": body, "labels": []})
