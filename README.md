@@ -11,7 +11,7 @@ Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddyb
 Use any AI you like: a chat app, a coding assistant or a model on your own computer. There's no API key, and a chat app needs nothing installed. You need a free GitHub account.
 
 <!-- community:start -->
-If your AI says it can't open links, open [this text](community/ask/s1w1.txt), press the copy button at its top right and paste that instead. Still stuck? [Tell us which AI](https://github.com/rohithreddybc/judgeSense/issues/new?template=ai-problem.yml) and we'll work on it.
+If your AI says it can't open links, open [this text](community/ask/s1w2.txt), press the copy button at its top right and paste that instead. Still stuck? [Tell us which AI](https://github.com/rohithreddybc/judgeSense/issues/new?template=ai-problem.yml) and we'll work on it.
 
 ### Contributors
 
@@ -32,6 +32,7 @@ A model gets its score once 4 different shares are in. Every run counts, and rep
 |---|---|---|---|
 | haiku (claude) | 1 of 10 | 3 | rohithreddybc |
 | qwen3:8b | 1 of 10 | 3 | beartester34 |
+| gpt-6.3-astra (Codex, one paste) | 0 of 10 | 15 one-paste answers | neilangelomartinez |
 
 [Full leaderboard](community/LEADERBOARD.md) · [Everything merged](community/MERGES.md) · [All credits](community/CONTRIBUTORS.md)
 <!-- community:end -->

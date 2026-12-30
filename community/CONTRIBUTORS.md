@@ -4,5 +4,5 @@
 |---|---|---|---|---|---|
 | [beartester34](https://github.com/beartester34) |  | firstlightdog.com | 1 | 0 | [qwen3-8b--beartester34--s1](results/qwen3-8b--beartester34--s1/), [Community reviewer](https://github.com/rohithreddybc/judgeSense/issues/2), [Independent rerun that led to a correction in ERRATA.md](https://github.com/rohithreddybc/judgeSense/issues/2) |
 | [borasarii](https://github.com/borasarii) |  |  | 0 | 0 | [Scorer now reports duplicate pair&#95;ids](https://github.com/rohithreddybc/judgeSense/pull/16) |
-| [neilangelomartinez](https://github.com/neilangelomartinez) |  |  | 0 | 0 | [Scorer names the broken line in a predictions file](https://github.com/rohithreddybc/judgeSense/pull/46) |
+| [neilangelomartinez](https://github.com/neilangelomartinez) | not given |  | 0 | 0 | [Scorer names the broken line in a predictions file](https://github.com/rohithreddybc/judgeSense/pull/46), [answer set gpt-6.3-astra, s1w1](https://github.com/rohithreddybc/judgeSense/issues/47) |
 | [rohithreddybc](https://github.com/rohithreddybc) | not given |  | 1 | 0 | [haiku--rohithreddybc--s1](results/haiku--rohithreddybc--s1/) |

@@ -2,7 +2,7 @@
 
 These are exploratory community runs. They are separate from the paper and its results.
 
-So far: 2 people, 2 runs, 0 universities and 1 company. Add yours: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
+So far: 3 people, 3 runs, 0 universities and 1 company. Add yours: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
 
 ## Who ran what
 
@@ -43,7 +43,9 @@ Apps get 50 items per prompt and use their own settings. An earlier test in this
 
 Someone pastes one line into a chat app, and the app judges 50 items in that chat. A share needs four such answer sets: two for each wording, all from separate chats. The app reads a short instruction page first and may be set up differently for each person, so don't compare these rows with other tables. A score appears once 4 shares are complete, which takes 16 answer sets.
 
-No community runs yet. Yours can be the first.
+| Model | App | Factuality | Coherence | Answer sets | Still needed | Run by |
+|---|---|---|---|---|---|---|
+| gpt-6.3-astra | Codex | not yet | not yet | 1 | 15 or more | [neilangelomartinez](https://github.com/neilangelomartinez) |
 
 ## Full runs
 

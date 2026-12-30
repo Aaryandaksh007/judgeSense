@@ -1,6 +1,35 @@
 {
-  "answer_sets": [],
-  "chat_judges": [],
+  "answer_sets": [
+    {
+      "app": "Codex",
+      "company": "",
+      "data_sha256": {
+        "coherence": "71652eec3ab2de3b34bf5b9589596059c45144d237a93f5a5e0db9ac4dd49281",
+        "factuality": "ea9af731371288b65a9fa0fe0a9a89582063925c7863d8024ddb50d3d6a95cbc"
+      },
+      "github": "neilangelomartinez",
+      "id": "gpt-6.3-astra--neilangelomartinez--s1w1--47",
+      "issue": 47,
+      "model": "gpt-6.3-astra",
+      "schema_version": 1,
+      "share": 1,
+      "university": "",
+      "wording": 1
+    }
+  ],
+  "chat_judges": [
+    {
+      "app": "Codex",
+      "model": "gpt-6.3-astra",
+      "people": [
+        "neilangelomartinez"
+      ],
+      "scores": null,
+      "sets": 1,
+      "shares": [],
+      "useful": 1
+    }
+  ],
   "judges": [
     {
       "app": "claude",
