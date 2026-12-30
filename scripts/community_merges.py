@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from judgesense_community import onepaste  # noqa: E402
 from judgesense_community.board import MIN_SHARES, escape  # noqa: E402
 from scripts.community_ci import OWNER, REPO, listing  # noqa: E402
+from scripts.community_intake import is_run  # noqa: E402
 
 START, END = "<!-- community:start -->", "<!-- community:end -->"
 PAGES = ("README.md", "CONTRIBUTING.md")
@@ -35,7 +36,7 @@ def merged(pulls: list[dict], forms: list[dict]) -> list[dict]:
                         "number": p["number"], "url": f"https://github.com/{REPO}/pull/{p['number']}"})
     for i in forms:
         user = i.get("user") or {}
-        if ("pull_request" not in i and i.get("state_reason") == "completed" and i.get("closed_at")
+        if (is_run(i) and i.get("state_reason") == "completed" and i.get("closed_at")
                 and user.get("type") == "User" and user["login"].lower() != OWNER.lower()):
             out.append({"when": i["closed_at"], "who": user["login"], "kind": "run", "what": "Run from a chat app",
                         "number": i["number"], "url": f"https://github.com/{REPO}/issues/{i['number']}"})
@@ -101,7 +102,7 @@ def refresh(text: str, new: str) -> str:
 
 def main() -> int:
     rows = merged(listing(f"repos/{REPO}/pulls?state=closed&base=main"),
-                  listing(f"repos/{REPO}/issues?state=closed&labels=chat-run"))
+                  listing(f"repos/{REPO}/issues?state=closed"))
     (ROOT / "community" / "MERGES.md").write_text(render(rows), encoding="utf-8", newline="\n")
     board = json.loads((ROOT / "community" / "leaderboard.json").read_text(encoding="utf-8"))
     for name in PAGES:

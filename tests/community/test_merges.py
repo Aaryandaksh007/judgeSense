@@ -8,7 +8,7 @@ def pull(number, login, title, merged_at="2026-12-29T10:00:00Z", kind="User"):
 
 def form(number, login, reason="completed"):
     return {"number": number, "closed_at": "2026-12-30T10:00:00Z", "state_reason": reason,
-            "user": {"login": login, "type": "User"}}
+            "user": {"login": login, "type": "User"}, "labels": [{"name": "chat-run"}]}
 
 
 def test_counts_outside_merges_only():
@@ -20,6 +20,13 @@ def test_counts_outside_merges_only():
     page = m.render(rows)
     assert "| 3 | 2 | 2 | 1 |" in page and "goal" not in page.lower()
     assert "<b>" not in page
+
+
+def test_run_without_its_label_counts_and_other_issues_do_not():
+    body = "### Before you submit\n\n- [x] Yes\n\n### Answer code\n\ns1w1.01Y"
+    rows = m.merged([], [{**form(7, "amy"), "labels": [], "body": body},
+                         {**form(8, "bob"), "labels": [], "body": "The scorer crashes"}])
+    assert [r["number"] for r in rows] == [7]
 
 
 def test_empty_page_renders():
