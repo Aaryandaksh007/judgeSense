@@ -23,5 +23,10 @@
     "github": "crypto09killer",
     "what": "Scorer shows how many rows have repeats and warns when only some do",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/55"
+  },
+  {
+    "github": "SuNeK9",
+    "what": "Scorer gives a clear message when given a folder",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/58"
   }
 ]

@@ -4,7 +4,7 @@ Everything merged from people other than the maintainer. This page updates itsel
 
 | Merged | People | Runs | Code or docs |
 |---|---|---|---|
-| 5 | 4 | 2 | 3 |
+| 6 | 5 | 2 | 4 |
 
 | # | Date (UTC) | Person | Kind | What | Link |
 |---|---|---|---|---|---|
@@ -13,5 +13,6 @@ Everything merged from people other than the maintainer. This page updates itsel
 | 3 | 2026-12-30 | [neilangelomartinez](https://github.com/neilangelomartinez) | code or docs | Report the filename and physical line for invalid prediction JSON | [#46](https://github.com/rohithreddybc/judgeSense/pull/46) |
 | 4 | 2026-12-30 | [neilangelomartinez](https://github.com/neilangelomartinez) | run | Run from a chat app | [#47](https://github.com/rohithreddybc/judgeSense/issues/47) |
 | 5 | 2026-12-30 | [crypto09killer](https://github.com/crypto09killer) | code or docs | Report repeat-row coverage and warn on partial ceilings | [#55](https://github.com/rohithreddybc/judgeSense/pull/55) |
+| 6 | 2026-12-30 | [SuNeK9](https://github.com/SuNeK9) | code or docs | Reject directory arguments in the JudgeSense scorer | [#58](https://github.com/rohithreddybc/judgeSense/pull/58) |
 
 Want to be next? [Add a run](../CONTRIBUTE_WITH_AI.md) or pick a [starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue).
