@@ -137,3 +137,13 @@ def test_code_note_asks_for_unticked_boxes_only(monkeypatch):
     assert "two boxes" in ci.message(ci.evaluate({**pr, "body": "- [ ] I agree"}))
     for body in (None, "- [x] I agree"):
         assert "two boxes" not in ci.message(ci.evaluate({**pr, "body": body}))
+
+
+def test_checker_change_is_held_but_not_turned_away(monkeypatch):
+    pr = {"number": 1, "head": {"sha": "abc"}, "user": {"login": "someone"}, "body": "- [ ] I agree"}
+    names = ["judgesense_community/validate.py"]
+    monkeypatch.setattr(ci, "changed_files", lambda sha: [{"filename": n} for n in names])
+    res = ci.evaluate(pr)
+    assert res["kind"] == "protected" and "by hand" in ci.message(res) and "two boxes" in ci.message(res)
+    names.append("data/v2/a.jsonl")
+    assert "can't be merged as it is" in ci.message(ci.evaluate(pr))

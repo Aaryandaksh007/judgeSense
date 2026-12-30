@@ -48,6 +48,8 @@ PROTECTED = (
     "community/ask/", "community/answers/", "START.md", "judgesense_community/onepaste.py",
     "community/CONTRIBUTORS.md", "community/MERGES.md", "community/order.json", "community/verified.json", "community/credits.json",
 )
+# Protected too, but a good change is welcome: these decide which runs are accepted.
+CHECKED_BY_HAND = {"judgesense_community/validate.py", "judgesense_community/onepaste.py"}
 
 
 def gh(*args: str, stdin: str | None = None) -> str:
@@ -221,14 +223,17 @@ def clean(text: str) -> str:
 
 
 def message(res: dict) -> str:
+    ticks = (" Before we can merge it, please tick the two boxes at the bottom of the description yourself "
+             "if you agree with them." if res.get("unticked") else "")
+    if res["kind"] == "protected" and set(res["errors"]) <= CHECKED_BY_HAND:
+        return ("Thanks for the contribution. It changes a file that decides which runs are accepted, so the "
+                "maintainer checks it by hand first. You don't need to change anything for that." + ticks)
     if res["kind"] == "protected":
         listed = "\n".join(f"- `{clean(x)}`" for x in res["errors"][:15])
         return ("Thanks for this. It changes files that running studies or released data depend on, "
                 f"so it can't be merged as it is:\n\n{listed}\n\nPlease leave those files out, or open "
                 "an issue describing the change you need.")
     if res["kind"] == "code":
-        ticks = (" Before we can merge it, please tick the two boxes at the bottom of the description yourself "
-                 "if you agree with them." if res.get("unticked") else "")
         return "Thanks for the contribution. The tests will run, and a maintainer will review the code." + ticks
     if res["errors"]:
         listed = "\n".join(f"- {clean(x)}" for x in res["errors"][:15])
