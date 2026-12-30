@@ -1,6 +1,6 @@
 # Contributing to JudgeSense
 
-The easiest way takes one paste and no code. Copy this into ChatGPT, Claude Code, Codex or any AI:
+The easiest way takes one paste and no code. Copy this into any AI you use:
 
 ```text
 Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md
@@ -9,7 +9,7 @@ Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddyb
 It answers 50 short questions and gives you one link. Open it, tick the box and press Create.
 
 <!-- community:start -->
-If your AI says it can't open links, open [this text](community/ask/s1w1.txt), press the copy button at its top right and paste that instead.
+If your AI says it can't open links, open [this text](community/ask/s1w1.txt), press the copy button at its top right and paste that instead. Still stuck? [Tell us which AI](https://github.com/rohithreddybc/judgeSense/issues/new?template=ai-problem.yml) and we'll work on it.
 
 ### Contributors
 

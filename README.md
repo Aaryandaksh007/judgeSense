@@ -8,10 +8,10 @@ Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddyb
 
 **That's all you do.** Your AI answers 50 short questions and gives you one link. Open the link, tick the box and press Create. Your name then goes on this page.
 
-It works in ChatGPT, and in Claude Code or Codex, where it does a longer run and asks before it publishes. Nothing to install in a chat app, and no API key. You need a free GitHub account.
+Use any AI you like: a chat app, a coding assistant or a model on your own computer. There's no API key, and a chat app needs nothing installed. You need a free GitHub account.
 
 <!-- community:start -->
-If your AI says it can't open links, open [this text](community/ask/s1w1.txt), press the copy button at its top right and paste that instead.
+If your AI says it can't open links, open [this text](community/ask/s1w1.txt), press the copy button at its top right and paste that instead. Still stuck? [Tell us which AI](https://github.com/rohithreddybc/judgeSense/issues/new?template=ai-problem.yml) and we'll work on it.
 
 ### Contributors
 

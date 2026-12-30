@@ -1,0 +1,16 @@
+name: My AI couldn't do it
+description: Tell us which AI got stuck. One line is enough.
+title: "An AI couldn't add a run"
+body:
+  - type: input
+    id: ai
+    attributes:
+      label: Which AI did you use?
+      description: For example, the app and the model name it shows.
+    validations:
+      required: true
+  - type: textarea
+    id: reply
+    attributes:
+      label: What did it say?
+      description: Optional. Paste its reply, without any private information.

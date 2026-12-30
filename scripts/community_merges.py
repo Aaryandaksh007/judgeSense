@@ -67,7 +67,8 @@ def block(rows: list[dict], board: dict) -> str:
     joined = f"{len(people)} {'person has' if len(people) == 1 else 'people have'} joined so far."
     share, wording = onepaste.needed(board.get("answer_sets", []))[0]
     out = [f"If your AI says it can't open links, open [this text](community/ask/s{share}w{wording}.txt), press the copy "
-           "button at its top right and paste that instead.", "", "### Contributors", "", f"**{joined}**", "",
+           "button at its top right and paste that instead. Still stuck? [Tell us which AI]"
+           "(https://github.com/rohithreddybc/judgeSense/issues/new?template=ai-problem.yml) and we'll work on it.", "", "### Contributors", "", f"**{joined}**", "",
            "| | Person | University or company | Added |", "|---|---|---|---|"]
     for key, p in sorted(people.items(), key=lambda kv: kv[1]["rows"][-1]["when"], reverse=True):
         added = ", ".join(f"[{r['kind']} #{r['number']}]({r['url']})" for r in p["rows"][:5])

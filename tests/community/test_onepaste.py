@@ -48,6 +48,15 @@ def test_other_separators_and_names_are_accepted():
     assert onepaste.same("Claude Haiku 5.5") == onepaste.same("claude-haiku-5-5") != onepaste.same("Claude Haiku 5")
 
 
+def test_whole_link_or_reply_is_accepted():
+    plain = onepaste.parse_code("s7w1." + CHATGPT)
+    link = f"{onepaste.REPO_URL}/issues/new?template=one-paste.yml&app=X&model=Y+1&code=s7w1.{CHATGPT}"
+    for text in (link, f"[Open]({link})\n\nOpen the link, tick the box and press Create.", link.replace(".", "%2E"),
+                 f"Here it is: s7w1.{CHATGPT}\nCopy this into the \"Answer code\" box at {onepaste.REPO_URL}",
+                 f"`s7w1.{CHATGPT}`", f"**s7w1.{CHATGPT}**"):
+        assert onepaste.parse_code(text) == plain
+
+
 @pytest.mark.parametrize("bad", [
     "", "hello", CHATGPT, "s11w1." + CHATGPT, "s7w3." + CHATGPT, "s7w1." + CHATGPT[:-4], "s7w1." + CHATGPT + ".50N",
     "s7w1." + CHATGPT.replace("02-4", "02Y"), "s7w1." + CHATGPT.replace("01N", "01-3"),

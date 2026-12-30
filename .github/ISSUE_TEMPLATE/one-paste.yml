@@ -8,7 +8,7 @@ body:
       value: |
         **Tick the box and press Create.** Your AI filled in the rest.
 
-        Came here without a link? Paste this into ChatGPT, Claude, Gemini or any AI, and it will give you one:
+        Came here without a link? Paste this into any AI, and it will give you one:
         `Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md`
   - type: checkboxes
     id: ok
@@ -45,6 +45,6 @@ body:
     id: code
     attributes:
       label: Answer code
-      description: Filled in by your AI. Please don't change it.
+      description: Filled in by your AI. If it's empty, paste your AI's whole reply here. Please don't change the answers.
     validations:
       required: true

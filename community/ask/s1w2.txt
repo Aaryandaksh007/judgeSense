@@ -291,3 +291,5 @@ https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml&ap
 - Keep all 50 numbers in order. If you could not read all 50 items, say so and give no link.
 
 The sentence: Open the link, tick the box and press Create. You need a free GitHub account.
+
+If you can't write such a long link, reply with only the last part instead, from s1w2 to item 50, and this sentence: Copy this into the "Answer code" box at https://github.com/rohithreddybc/judgeSense/issues/new?template=one-paste.yml

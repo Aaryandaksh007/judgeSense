@@ -1,5 +1,5 @@
 name: Add a run from any chat app
-description: No install. Paste two prompts into ChatGPT, Gemini, Claude or another chat, and paste the replies here.
+description: No install. Paste two prompts into any chat app, and paste the replies here.
 title: "Chat run"
 labels: ["chat-run"]
 body:

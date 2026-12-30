@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from urllib.parse import unquote_plus
 
 from . import batch, core
 
@@ -52,6 +53,8 @@ The link is this address with every blank filled in:
 - Keep all {len(rows)} numbers in order. If you could not read all {len(rows)} items, say so and give no link.
 
 The sentence: Open the link, tick the box and press Create. You need a free GitHub account.
+
+If you can't write such a long link, reply with only the last part instead, from s{share}w{wording} to item {list(rows)[-1]}, and this sentence: Copy this into the "Answer code" box at {REPO_URL}/issues/new?template=one-paste.yml
 """)
     return "".join(parts)
 
@@ -66,7 +69,13 @@ def write_asks(root) -> None:
 
 def parse_code(text: str) -> tuple[int, int, dict[str, str]]:
     """(share, wording, {"01": "YES"}). Raises ValueError unless every item has the right kind of answer."""
-    tokens = [t for t in re.split(r"[.,;_\s]+", (text or "")[:2000].strip().strip("`")) if t]
+    text = unquote_plus((text or "")[:4000]).replace("*", "").replace("`", "")
+    found = re.search(r"\bcode=([^&)\]>\"]+)", text)  # the whole link, or the whole reply, was pasted
+    code = found[1] if found else text
+    whole = re.search(r"(?<![a-z0-9])s0?(?:[1-9]|10)w[12]\W.*?(?<!\d)50[-:=]?(?:YES|NO|[YN1-5])(?![a-z0-9])"
+                      r"(?![\W_]*\d\d[-:=]?(?:YES|NO|[YN1-5])(?![a-z0-9]))", code,
+                      re.IGNORECASE | re.DOTALL)  # drops words before and after the code
+    tokens = [t for t in re.split(r"[.,;_|\s]+", (whole[0] if whole else code)[:2000].strip()) if t]
     head = re.fullmatch(r"s0?([1-9]|10)w([12]):?", tokens[0], re.IGNORECASE) if tokens else None
     if not head:
         raise ValueError("The answer code should start like s3w1. Ask the chat for the link again.")

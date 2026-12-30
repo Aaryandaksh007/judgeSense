@@ -1,13 +1,15 @@
 # Add a result to JudgeSense with your AI assistant
 
-**Copy this. Paste it into ChatGPT, Claude, Gemini, Claude Code, Codex or any AI. That's all.**
+**Copy this. Paste it into any AI you use. That's all.**
 
 ```text
 Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md
 ```
 
 - **In a chat app**, your AI answers 50 short questions and gives you one link. Open it, tick the box and press Create.
-- **In Claude Code or Codex**, it does a full run on your computer and asks you before it publishes anything.
+- **In a coding assistant**, it can do a full run on your computer. It asks you before it publishes anything.
+
+If your AI can't open the page, open [this question file](community/ask/s1w1.txt), press the copy button at its top right and paste that instead. Still stuck? [Tell us which AI](https://github.com/rohithreddybc/judgeSense/issues/new?template=ai-problem.yml) and we'll work on it.
 
 You need a free GitHub account, because your name goes on the result. You don't need an API key, and you don't have to install anything for a chat app.
 
@@ -42,7 +44,7 @@ python -m judgesense_community go
 This takes four messages instead of one, and gives a complete share under your name:
 
 1. Pick a row on [this page](community/prompts/README.md). It has two prompts and a form.
-2. Paste each prompt into a **new** chat in ChatGPT, Gemini, Claude or any other chat. Then do both once more, again in new chats.
+2. Paste each prompt into a **new** chat in any chat app. Then do both once more, again in new chats.
 3. Open the form on your row and paste the four replies.
 
 The form is checked automatically and the result is added under your GitHub name.
