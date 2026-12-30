@@ -41,6 +41,13 @@ def test_real_chatgpt_answer_is_read():
     assert (share, wording, len(answers), answers["01"], answers["02"]) == (7, 1, 50, "NO", "4")
 
 
+def test_other_separators_and_names_are_accepted():
+    plain = onepaste.parse_code("s7w1." + CHATGPT)
+    for sep in ("_", " ", ",", "\n"):  # Claude Sonnet answered with underscores
+        assert onepaste.parse_code("s7w1." + CHATGPT.replace(".", sep)) == plain
+    assert onepaste.same("Claude Haiku 5.5") == onepaste.same("claude-haiku-5-5") != onepaste.same("Claude Haiku 5")
+
+
 @pytest.mark.parametrize("bad", [
     "", "hello", CHATGPT, "s11w1." + CHATGPT, "s7w3." + CHATGPT, "s7w1." + CHATGPT[:-4], "s7w1." + CHATGPT + ".50N",
     "s7w1." + CHATGPT.replace("02-4", "02Y"), "s7w1." + CHATGPT.replace("01N", "01-3"),

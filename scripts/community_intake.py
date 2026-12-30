@@ -81,8 +81,8 @@ def handle_set(issue: dict, form: dict[str, str]) -> tuple[str | None, list[str]
     mine = [s for s in onepaste.load_sets(SETS.parent.parent) if s["github"].lower() == login.lower()]
     if len(mine) >= MAX_RUNS_PER_PERSON:
         return None, [f"You already have {MAX_RUNS_PER_PERSON} answer sets, which is the limit for one person."]
-    same = [s for s in mine if (s["share"], s["wording"], s["app"].casefold(), s["model"].casefold())
-            == (share, wording, app.casefold(), model.casefold())]
+    same = [s for s in mine if (s["share"], s["wording"], onepaste.same(s["app"]), onepaste.same(s["model"]))
+            == (share, wording, onepaste.same(app), onepaste.same(model))]
     if len(same) >= onepaste.PER_CELL:
         return None, ["You have already sent this part twice with this model. Paste the line into a new chat to "
                       "get another part."]

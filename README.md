@@ -1,35 +1,18 @@
 # JudgeSense: A Benchmark for Prompt Sensitivity in LLM-as-a-Judge Systems
 
-A framework for quantifying prompt sensitivity in LLM-as-a-Judge evaluation systems.
-
-[![arXiv](https://img.shields.io/badge/arXiv-2604.23478v3-red.svg)](https://arxiv.org/abs/2604.23478)
-[![Dataset](https://img.shields.io/badge/dataset-HuggingFace-orange.svg)](https://huggingface.co/datasets/Rohithreddybc/judgesense-benchmark)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Good first issues](https://img.shields.io/github/issues/rohithreddybc/judgeSense/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue)
-
-## Put your name on this page
-
-Ask an AI judge the same question in different words, and it often gives a different grade. We measured this on 25 models. Now we need many more models, and many more people to run them.
-
-**One run takes about four messages. No coding, no API key.** Paste this into Claude Code or Codex:
+## Join in: copy this and paste it into any AI
 
 ```text
-Help me add one run to JudgeSense. Follow the steps for AI assistants on this page: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
+Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md
 ```
 
-It does the run, shows you the result, and asks before it publishes anything.
+**That's all you do.** Your AI answers 50 short questions and gives you one link. Open the link, tick the box and press Create. Your name then goes on this page.
 
-| If you have | You can |
-|---|---|
-| ChatGPT, Gemini or any other chat | [Paste two prompts and send us the replies](community/prompts/README.md). Nothing to install. |
-| A laptop | [Run a small free model](CONTRIBUTE_WITH_AI.md#do-it-yourself). The smallest is a 0.5 GB download. |
-| Some Python | [Fix a small starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue). |
-| A second language | [Translate the guide](https://github.com/rohithreddybc/judgeSense/issues?q=is%3Aissue+is%3Aopen+translate). |
-
-Your name goes in the table below, with your university or company if you like, and the merged contribution shows on your GitHub profile. Any model counts, including one that's already listed.
+It works in ChatGPT, and in Claude Code or Codex, where it does a longer run and asks before it publishes. Nothing to install in a chat app, and no API key. You need a free GitHub account.
 
 <!-- community:start -->
+If your AI says it can't open links, open [this text](community/ask/s1w1.txt), press the copy button at its top right and paste that instead.
+
 ### Contributors
 
 **2 people have joined so far.**
@@ -38,11 +21,11 @@ Your name goes in the table below, with your university or company if you like, 
 |---|---|---|---|
 | <img src="https://github.com/borasarii.png?size=64" width="32" alt=""> | [borasarii](https://github.com/borasarii) |  | [code or docs #16](https://github.com/rohithreddybc/judgeSense/pull/16) |
 | <img src="https://github.com/beartester34.png?size=64" width="32" alt=""> | [beartester34](https://github.com/beartester34) | firstlightdog.com | [run #15](https://github.com/rohithreddybc/judgeSense/pull/15) |
-| | **You?** | | [Add a run](CONTRIBUTE_WITH_AI.md) |
+| | **You?** | | Paste the line above into any AI |
 
 ### Leaderboard
 
-A model gets its score once 4 different shares are in. One person can add one share in a few minutes.
+A model gets its score once 4 different shares are in. Every run counts, and repeating a model helps.
 
 | Model | Shares in | Still needed for a score | Run by |
 |---|---|---|---|
@@ -52,7 +35,18 @@ A model gets its score once 4 different shares are in. One person can add one sh
 [Full leaderboard](community/LEADERBOARD.md) · [Everything merged](community/MERGES.md) · [All credits](community/CONTRIBUTORS.md)
 <!-- community:end -->
 
+Want to do more? [Run a free model on your laptop](CONTRIBUTE_WITH_AI.md#do-it-yourself), [fix a small starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue) or [translate the guide](https://github.com/rohithreddybc/judgeSense/issues?q=is%3Aissue+is%3Aopen+translate).
+
 ---
+
+A framework for quantifying prompt sensitivity in LLM-as-a-Judge evaluation systems.
+
+[![arXiv](https://img.shields.io/badge/arXiv-2604.23478v3-red.svg)](https://arxiv.org/abs/2604.23478)
+[![Dataset](https://img.shields.io/badge/dataset-HuggingFace-orange.svg)](https://huggingface.co/datasets/Rohithreddybc/judgesense-benchmark)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Good first issues](https://img.shields.io/github/issues/rohithreddybc/judgeSense/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue)
+
 
 ## Overview
 

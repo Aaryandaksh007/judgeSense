@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from judgesense_community import onepaste  # noqa: E402
 from judgesense_community.board import MIN_SHARES, escape  # noqa: E402
 from scripts.community_ci import OWNER, REPO, listing  # noqa: E402
 
@@ -64,16 +65,17 @@ def block(rows: list[dict], board: dict) -> str:
     for s in board.get("answer_sets", []) + board.get("runs", []):
         places[s["github"].lower()] = ", ".join(x for x in (s["university"], s["company"]) if x)
     joined = f"{len(people)} {'person has' if len(people) == 1 else 'people have'} joined so far."
-    out = ["### Contributors", "", f"**{joined}**", "",
+    share, wording = onepaste.needed(board.get("answer_sets", []))[0]
+    out = [f"If your AI says it can't open links, open [this text](community/ask/s{share}w{wording}.txt), press the copy "
+           "button at its top right and paste that instead.", "", "### Contributors", "", f"**{joined}**", "",
            "| | Person | University or company | Added |", "|---|---|---|---|"]
     for key, p in sorted(people.items(), key=lambda kv: kv[1]["rows"][-1]["when"], reverse=True):
         added = ", ".join(f"[{r['kind']} #{r['number']}]({r['url']})" for r in p["rows"][:5])
         out.append(f"| <img src=\"https://github.com/{p['who']}.png?size=64\" width=\"32\" alt=\"\"> | "
                    f"[{escape(p['who'])}](https://github.com/{p['who']}) | {escape(places.get(key, ''))} | {added} |")
-    out += ["| | **You?** | | [Add a run](CONTRIBUTE_WITH_AI.md) |", "",
+    out += ["| | **You?** | | Paste the line above into any AI |", "",
             "### Leaderboard", "",
-            f"A model gets its score once {MIN_SHARES} different shares are in. One person can add one share in a few "
-            "minutes.", "", "| Model | Shares in | Still needed for a score | Run by |", "|---|---|---|---|"]
+            f"A model gets its score once {MIN_SHARES} different shares are in. Every run counts, and repeating a model helps.", "", "| Model | Shares in | Still needed for a score | Run by |", "|---|---|---|---|"]
     for j in sorted(board.get("judges", []), key=lambda j: (-len(j["shares"]), j["model"])):
         names = sorted({s["github"] for s in board["runs"] if (s["model"], s["app"]) == (j["model"], j["app"])},
                        key=str.lower)

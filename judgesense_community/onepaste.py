@@ -66,7 +66,7 @@ def write_asks(root) -> None:
 
 def parse_code(text: str) -> tuple[int, int, dict[str, str]]:
     """(share, wording, {"01": "YES"}). Raises ValueError unless every item has the right kind of answer."""
-    tokens = [t for t in re.split(r"[.,;\s]+", (text or "")[:2000].strip().strip("`")) if t]
+    tokens = [t for t in re.split(r"[.,;_\s]+", (text or "")[:2000].strip().strip("`")) if t]
     head = re.fullmatch(r"s0?([1-9]|10)w([12]):?", tokens[0], re.IGNORECASE) if tokens else None
     if not head:
         raise ValueError("The answer code should start like s3w1. Ask the chat for the link again.")
@@ -108,11 +108,16 @@ def load_sets(root) -> list[dict]:
     return sorted(out, key=lambda s: s["issue"])
 
 
+def same(name: str) -> str:
+    """"Claude Haiku 5.5" and "claude-haiku-5-5" are one model."""
+    return re.sub(r"[\W_]+", "-", name.casefold()).strip("-")
+
+
 def pool(sets: list[dict], min_shares: int) -> list[dict]:
     """One row per app and model. The first two sets of each wording of a share are used."""
     groups: dict[tuple, list] = {}
     for s in sets:
-        groups.setdefault((s["app"].casefold(), s["model"].casefold()), []).append(s)
+        groups.setdefault((same(s["app"]), same(s["model"])), []).append(s)
     out = []
     for _, group in sorted(groups.items()):
         cells: dict[tuple, list] = {}
@@ -134,14 +139,17 @@ def pool(sets: list[dict], min_shares: int) -> list[dict]:
     return out
 
 
-def links(sets: list[dict]) -> str:
-    """The question files most in need of an answer set."""
+def needed(sets: list[dict]) -> list[tuple[int, int]]:
+    """(share, wording) of the question files most in need of an answer set, neediest first."""
     count = {(s, w): 0 for s in range(1, core.SHARES + 1) for w in (1, 2)}
     for s in sets:
         count[s["share"], s["wording"]] += 1
     first = [c for c in count if c[0] <= FOCUS and count[c] < PER_CELL]
-    order = sorted(first or count, key=lambda c: (count[c], c))[:LISTED]
-    return "\n".join(f"- {RAW_URL}/community/ask/s{s}w{w}.txt" for s, w in sorted(order))
+    return sorted(first or count, key=lambda c: (count[c], c))[:LISTED]
+
+
+def links(sets: list[dict]) -> str:
+    return "\n".join(f"- {RAW_URL}/community/ask/s{s}w{w}.txt" for s, w in sorted(needed(sets)))
 
 
 def refresh(text: str, new: str) -> str:

@@ -1,12 +1,16 @@
 # Contributing to JudgeSense
 
-There are two ways to help. The first takes about four messages to an AI assistant and needs no code. Paste this into Claude Code or Codex:
+The easiest way takes one paste and no code. Copy this into ChatGPT, Claude Code, Codex or any AI:
 
 ```text
-Help me add one run to JudgeSense. Follow the steps for AI assistants on this page: https://github.com/rohithreddybc/judgeSense/blob/main/CONTRIBUTE_WITH_AI.md
+Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md
 ```
 
+It answers 50 short questions and gives you one link. Open it, tick the box and press Create.
+
 <!-- community:start -->
+If your AI says it can't open links, open [this text](community/ask/s1w1.txt), press the copy button at its top right and paste that instead.
+
 ### Contributors
 
 **2 people have joined so far.**
@@ -15,11 +19,11 @@ Help me add one run to JudgeSense. Follow the steps for AI assistants on this pa
 |---|---|---|---|
 | <img src="https://github.com/borasarii.png?size=64" width="32" alt=""> | [borasarii](https://github.com/borasarii) |  | [code or docs #16](https://github.com/rohithreddybc/judgeSense/pull/16) |
 | <img src="https://github.com/beartester34.png?size=64" width="32" alt=""> | [beartester34](https://github.com/beartester34) | firstlightdog.com | [run #15](https://github.com/rohithreddybc/judgeSense/pull/15) |
-| | **You?** | | [Add a run](CONTRIBUTE_WITH_AI.md) |
+| | **You?** | | Paste the line above into any AI |
 
 ### Leaderboard
 
-A model gets its score once 4 different shares are in. One person can add one share in a few minutes.
+A model gets its score once 4 different shares are in. Every run counts, and repeating a model helps.
 
 | Model | Shares in | Still needed for a score | Run by |
 |---|---|---|---|
@@ -31,7 +35,7 @@ A model gets its score once 4 different shares are in. One person can add one sh
 
 ## Add a judge result
 
-Follow [CONTRIBUTE_WITH_AI.md](CONTRIBUTE_WITH_AI.md). You run one share of 50 items through an assistant app or a free local model, and the result goes on the [community leaderboard](community/LEADERBOARD.md) once the automatic checks pass.
+Use the line above, or see [every way to add a run](CONTRIBUTE_WITH_AI.md). The result goes on the [community leaderboard](community/LEADERBOARD.md) once the automatic checks pass.
 
 Three rules keep the results useful:
 
