@@ -40,7 +40,7 @@ LEADERBOARD = f"https://github.com/{REPO}/blob/main/community/LEADERBOARD.md"
 # Files outside contributors may not change. The pre-registered studies pin some
 # of them by hash; the others hold released data, the paper or this automation.
 PROTECTED = (
-    "data/", "src/", "paper/", "outputs/", "tables/", ".github/",
+    "data/", "src/", "paper/", "outputs/", "tables/", ".github/", "site/",
     "judgesense-benchmark/data/", "docs/WAVE", "docs/V2", "docs/wave_",
     "analysis/parser_audit.py", "PREREGISTRATION.md", "ERRATA.md", "CITATION.cff",
     "LICENSE", "scripts/community_ci.py", "scripts/community_intake.py", "judgesense_community/validate.py",

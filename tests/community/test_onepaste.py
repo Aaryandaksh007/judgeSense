@@ -150,3 +150,10 @@ def test_ai_pages_are_protected_and_marked():
     inside = page[page.index(onepaste.Q_START):page.index(onepaste.Q_END)]
     assert any(onepaste.ask_text(s, w) in inside for s in range(1, core.SHARES + 1) for w in (1, 2))
     assert "START.md" in community_ci.PROTECTED and "community/ask/" in community_ci.PROTECTED
+
+
+def test_phone_page_has_the_same_line_as_the_readme():
+    page = (core.REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    line = "Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md"
+    assert f'id="line">{line}</code>' in page and line in (core.REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "site/" in community_ci.PROTECTED

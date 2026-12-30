@@ -6,6 +6,8 @@
 Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md
 ```
 
+**On a phone, or want one tap?** Open [this page](https://rohithreddybc.github.io/judgeSense/) and tap your AI.
+
 **That's all you do.** Your AI answers 50 short questions and gives you one link. Open the link, tick the box and press Create. Your name then goes on this page.
 
 Use any AI you like: a chat app, a coding assistant or a model on your own computer. There's no API key, and a chat app needs nothing installed. You need a free GitHub account.
