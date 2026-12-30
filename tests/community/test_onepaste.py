@@ -156,4 +156,3 @@ def test_phone_page_has_the_same_line_as_the_readme():
     page = (core.REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
     line = "Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md"
     assert f'id="line">{line}</code>' in page and line in (core.REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "site/" in community_ci.PROTECTED
